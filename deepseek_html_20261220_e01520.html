@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<title>Ôn Tập Kiến Thức · Vật lí 11 HKI (Đề 01–06)</title>
+<style>
+:root{
+  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a;
+  --purple:#bf5af2; --yellow:#ffd60a;
+  --text:#f5f5f7; --text-dim:rgba(245,245,247,.62); --text-mute:rgba(245,245,247,.42);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',system-ui,'Be Vietnam Pro',sans-serif;
+  color:var(--text); background:#000; overflow-x:hidden; position:relative;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+.wallpaper{
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 1400px 800px at 15% -10%, rgba(10,132,255,.55), transparent 60%),
+    radial-gradient(1200px 900px at 90% 10%, rgba(191,90,242,.42), transparent 60%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(255,159,10,.30), transparent 60%),
+    radial-gradient(800px 600px at 0% 90%, rgba(48,209,88,.22), transparent 60%),
+    linear-gradient(180deg, #05060a 0%, #12081f 50%, #05060a 100%);
+}
+#bgCanvas{position:fixed; inset:0; z-index:3; pointer-events:none; width:100%; height:100%;}
+.orb{position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:1; will-change:transform; opacity:.85; transform:translateZ(0);}
+.orb-1{width:520px;height:520px;background:radial-gradient(circle,rgba(10,132,255,.65),transparent 70%);top:-180px;left:-120px;animation:f1 26s ease-in-out infinite}
+.orb-2{width:600px;height:600px;background:radial-gradient(circle,rgba(191,90,242,.55),transparent 70%);bottom:-220px;right:-150px;animation:f2 32s ease-in-out infinite}
+.orb-3{width:420px;height:420px;background:radial-gradient(circle,rgba(255,159,10,.45),transparent 70%);top:38%;left:52%;animation:f3 24s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,60px) scale(1.12)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-110px,-90px) scale(1.15)}}
+@keyframes f3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) translate(50px,-50px) scale(.9)}}
+.grid-overlay{
+  position:fixed; inset:0; z-index:2; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at center, black 25%, transparent 78%);
+  mask-image:radial-gradient(ellipse at center, black 25%, transparent 78%);
+}
+.sparkle{position:fixed; z-index:4; pointer-events:none; color:rgba(255,255,255,.55); font-size:14px; text-shadow:0 0 12px rgba(255,255,255,.6); animation:twinkle 4s ease-in-out infinite;}
+.sparkle-1{top:14%; left:8%}
+.sparkle-2{top:22%; right:12%; font-size:10px; animation-delay:1.5s}
+.sparkle-3{bottom:18%; left:14%; font-size:12px; animation-delay:.8s}
+.sparkle-4{top:60%; right:8%; font-size:11px; animation-delay:2.2s}
+.sparkle-5{bottom:10%; right:22%; font-size:9px; animation-delay:3s}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8) rotate(0)}50%{opacity:.9;transform:scale(1.15) rotate(20deg)}}
+
+.app{position:relative;z-index:10;max-width:800px;margin:0 auto;padding:36px 20px 30px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  font-size:22px;color:#fff;
+  background:linear-gradient(135deg,#0a84ff,#bf5af2,#0a84ff);
+  background-size:200% 200%;
+  animation:gradShift 7s ease infinite;
+  box-shadow:0 8px 24px rgba(10,132,255,.45), inset 0 1px 0 rgba(255,255,255,.3);
+}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.brand-title{font-size:20px;font-weight:700;margin:0;letter-spacing:-.02em;color:#fff}
+.brand-sub{font-size:12px;color:var(--text-dim);margin-top:2px;letter-spacing:.03em}
+.header-right{display:flex;align-items:center;gap:10px}
+.creator-pill{font-size:12px;color:var(--text-dim);padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);}
+.creator-pill strong{color:#fff;font-weight:600}
+.sound-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.07);color:#fff;font-size:16px;cursor:pointer;
+  display:grid;place-items:center;transition:background-color .15s, transform .15s, opacity .15s;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+.sound-btn.off{opacity:.5}
+.sound-btn:active{transform:scale(.92)}
+
+.window{
+  position:relative;
+  background:rgba(30,30,34,.65);
+  backdrop-filter:blur(50px) saturate(180%);
+  -webkit-backdrop-filter:blur(50px) saturate(180%);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 30px 80px rgba(0,0,0,.65), 0 0 0 .5px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+  isolation:isolate;
+  transform:translateZ(0);
+  animation:winIn .5s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes winIn{from{opacity:0;transform:translateZ(0) scale(.97) translateY(10px)}to{opacity:1;transform:translateZ(0)}}
+.window::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:2px; z-index:3;
+  background:linear-gradient(90deg, transparent, rgba(90,200,250,.95), rgba(191,90,242,.9), rgba(255,159,10,.85), transparent);
+  background-size:200% 100%;
+  animation:topGlow 6s linear infinite;
+  pointer-events:none; opacity:.85;
+}
+@keyframes topGlow{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.hidden{display:none!important}
+
+.titlebar{display:flex;align-items:center;gap:10px;padding:13px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line-2);}
+.dots{display:flex;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.25)}
+.dot-close{background:#ff5f57}
+.dot-minimize{background:#febc2e}
+.dot-maximize{background:#28c840}
+.window-title{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--text-dim);letter-spacing:.01em;margin-left:-52px;}
+.mini-btn{font-family:inherit;font-size:12px;font-weight:500;color:var(--text-dim);padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;transition:background-color .15s, color .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+
+.content{padding:32px}
+.intro-content{text-align:center}
+.intro-content h2{font-size:26px;font-weight:700;margin:0 0 12px;letter-spacing:-.02em;background:linear-gradient(135deg,#fff 0%,#9dc3ff 60%,#bf5af2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.intro-content > p{color:var(--text-dim);line-height:1.65;max-width:540px;margin:0 auto 24px;font-size:15px;}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:540px;margin:0 auto 28px;}
+.feature-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);text-align:left;font-size:13.5px;color:var(--text);}
+.feature-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0;background:linear-gradient(135deg,rgba(10,132,255,.25),rgba(191,90,242,.25));border:1px solid rgba(255,255,255,.1);}
+.feature-text{font-weight:500;line-height:1.35}
+.feature-text small{display:block;color:var(--text-mute);font-size:11px;font-weight:400;margin-top:2px}
+
+.btn{
+  position:relative; overflow:hidden;
+  font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.005em;
+  padding:13px 32px;border-radius:12px;border:none;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,#0a84ff 0%,#0062cc 100%);
+  box-shadow:0 4px 14px rgba(10,132,255,.45), inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 .5px rgba(0,0,0,.4);
+  transition:transform .15s, box-shadow .15s;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+.btn::after{
+  content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform:skewX(-20deg);
+  animation:btnShine 3.4s ease-in-out infinite;
+}
+@keyframes btnShine{0%,70%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.985)}
+
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-dim);margin-bottom:10px;letter-spacing:.01em;}
+#scoreLive{color:#9dc3ff;font-weight:600;display:inline-block;transform-origin:left center}
+#scoreLive.pop{animation:scorePop .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes scorePop{0%{transform:scale(1)}40%{transform:scale(1.25);color:#fff}100%{transform:scale(1)}}
+
+.progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:22px;}
+.progress-fill{
+  position:relative; height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#0a84ff,#5ac8fa);
+  box-shadow:0 0 10px rgba(10,132,255,.7);
+  transition:width .4s ease;
+  overflow:hidden;
+}
+.progress-fill::after{
+  content:""; position:absolute; top:0; bottom:0; width:60%; left:-60%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-18deg);
+  animation:shine 1.9s linear infinite;
+}
+@keyframes shine{to{left:120%}}
+
+.q-type-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;margin-bottom:12px;text-transform:uppercase;}
+.q-type-badge.mc{background:rgba(10,132,255,.18);color:#5ac8fa;border:1px solid rgba(10,132,255,.35)}
+.q-type-badge.tf{background:rgba(255,159,10,.18);color:#ffb340;border:1px solid rgba(255,159,10,.4)}
+
+.q-context{font-size:12px;color:var(--text-mute);font-weight:500;margin-bottom:8px;letter-spacing:.02em;line-height:1.55;}
+.question-text{font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.01em;margin-bottom:4px;color:#fff;white-space:pre-line;}
+.question-text.long{font-size:15.5px;line-height:1.6;font-weight:500}
+
+.q-anim{animation:qIn .45s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes qIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+.q-image{
+  margin: 16px 0 18px; padding: 12px; border-radius: 12px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line-2);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  overflow-x: auto;
+}
+.q-image svg{max-width: 100%; max-height: 300px; height: auto; width: auto; display: block;}
+.q-image.hidden{display:none}
+
+.options{display:grid;gap:10px;margin-top:18px}
+.option{
+  display:flex;align-items:center;gap:13px;
+  padding:14px 16px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.5;
+  color:#fff;text-align:left;width:100%;
+  transition:background-color .15s, border-color .15s, box-shadow .15s, transform .15s;
+  -webkit-appearance:none;appearance:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  touch-action:manipulation;
+  transform:translateZ(0);
+}
+.opt-anim{animation:optIn .38s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes optIn{from{opacity:0; transform:translateY(8px) scale(.985)} to{opacity:1; transform:none}}
+.option .badge{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.10);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.08);}
+.option.correct{background:rgba(48,209,88,.15);border-color:rgba(48,209,88,.55);box-shadow:0 0 0 3px rgba(48,209,88,.12);animation:correctPop .45s cubic-bezier(.2,.9,.3,1);}
+@keyframes correctPop{0%{transform:translateZ(0) scale(1)}45%{transform:translateZ(0) scale(1.02)}100%{transform:translateZ(0) scale(1)}}
+.option.correct .badge{background:rgba(48,209,88,.3);color:#a8ffbc;border-color:rgba(48,209,88,.5)}
+.option.wrong{background:rgba(255,69,58,.13);border-color:rgba(255,69,58,.55);animation:shake .38s;}
+.option.wrong .badge{background:rgba(255,69,58,.3);color:#ffb3ae;border-color:rgba(255,69,58,.5)}
+.option.disabled{pointer-events:none}
+@keyframes shake{0%,100%{transform:translateZ(0) translateX(0)}25%{transform:translateZ(0) translateX(-5px)}75%{transform:translateZ(0) translateX(5px)}}
+
+.feedback{margin-top:18px;padding:16px 18px;border-radius:12px;font-size:14.5px;display:none;}
+.feedback.show{display:block;animation:fbIn .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feedback.ok{background:rgba(48,209,88,.10);border:1px solid rgba(48,209,88,.35)}
+.feedback.no{background:rgba(255,69,58,.09);border:1px solid rgba(255,69,58,.35)}
+.fb-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.feedback.ok .fb-title{color:#a8ffbc}
+.feedback.no .fb-title{color:#ffb3ae}
+.fb-body{color:rgba(255,255,255,.82);line-height:1.55}
+.fb-ans{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.15)}
+.fb-ans strong{color:#fff;background:rgba(255,255,255,.12);padding:3px 9px;border-radius:6px;font-weight:600}
+.fb-hint{margin-top:8px;font-size:12px;color:var(--text-mute);letter-spacing:.02em}
+
+.next-row{margin-top:14px;display:flex;justify-content:flex-end}
+.next-btn{
+  position:relative; overflow:hidden;
+  font-family:inherit;font-size:13.5px;font-weight:600;
+  padding:10px 20px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+  transition:background-color .15s, border-color .15s, transform .15s;
+  display:inline-flex;align-items:center;gap:6px;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  animation:nextIn .3s cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes nextIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.next-btn:active{transform:scale(.98)}
+.next-btn.hidden{display:none}
+
+@media (hover:hover) and (pointer:fine){
+  .mini-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+  .sound-btn:hover{background:rgba(255,255,255,.14)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(10,132,255,.55),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 .5px rgba(0,0,0,.4)}
+  .feature-card:hover{background:rgba(255,255,255,.07);border-color:var(--line);transform:translateY(-1px)}
+  .option:hover:not(.disabled){background:rgba(10,132,255,.12);border-color:rgba(10,132,255,.4);transform:translateZ(0) translateY(-1px)}
+  .next-btn:hover{background:rgba(10,132,255,.35);border-color:rgba(10,132,255,.55);transform:translateX(2px)}
+}
+
+.result-content{text-align:center;padding:44px 32px}
+.score-ring{
+  width:170px;height:170px;border-radius:50%;margin:0 auto 22px;
+  background:conic-gradient(#0a84ff calc(var(--pct)*1%), rgba(255,255,255,.08) 0);
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 12px 40px rgba(10,132,255,.35);
+  isolation:isolate;
+}
+.score-ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#1c1c1e}
+.score-ring::after{
+  content:"";position:absolute;inset:-12px;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg, rgba(10,132,255,.45), rgba(191,90,242,.45), rgba(255,159,10,.4), rgba(10,132,255,.45));
+  filter:blur(14px);
+  animation:spinSlow 9s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.score-ring .num{position:relative;font-size:40px;font-weight:700;color:#fff;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.result-content h2{font-size:26px;font-weight:700;margin:0 0 10px;letter-spacing:-.02em;color:#fff;animation:qIn .5s .1s cubic-bezier(.2,.9,.3,1) backwards}
+.result-content > p{color:var(--text-dim);line-height:1.65;max-width:460px;margin:0 auto 6px;font-size:15px;animation:qIn .5s .22s cubic-bezier(.2,.9,.3,1) backwards}
+.result-score{font-size:14px;color:var(--text-dim);margin:14px 0 28px;animation:qIn .5s .32s cubic-bezier(.2,.9,.3,1) backwards}
+.result-score strong{color:#9dc3ff;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.result-content .btn{animation:qIn .5s .42s cubic-bezier(.2,.9,.3,1) backwards}
+
+.footer{text-align:center;padding:30px 10px 10px;font-size:12px;color:var(--text-mute);letter-spacing:.04em;}
+.footer strong{color:#9dc3ff;font-weight:600}
+
+.burst-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.burst-piece{
+  position:fixed;border-radius:2px;pointer-events:none;
+  will-change:transform,opacity;
+  animation:burstFly .85s cubic-bezier(.12,.85,.35,1) forwards;
+  box-shadow:0 0 8px rgba(255,255,255,.35);
+}
+@keyframes burstFly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.9) rotate(var(--rot))}
+}
+.ring-pulse{
+  position:fixed;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(48,209,88,.85);box-shadow:0 0 20px rgba(48,209,88,.5);
+  transform:translate(-50%,-50%);
+  animation:ringOut .65s ease-out forwards;
+}
+.ring-pulse.bad{border-color:rgba(255,69,58,.85);box-shadow:0 0 20px rgba(255,69,58,.45)}
+@keyframes ringOut{0%{width:12px;height:12px;opacity:.95}100%{width:140px;height:140px;opacity:0}}
+
+@media (max-width:768px){
+  .window{background:rgba(26,26,30,.94);backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .orb{filter:blur(70px);opacity:.7}
+  .grid-overlay{display:none}
+  .score-ring::after{display:none}
+}
+@media(max-width:600px){
+  .app{padding:24px 14px 20px}
+  .header{gap:10px}
+  .brand-icon{width:40px;height:40px;font-size:19px;border-radius:10px}
+  .brand-title{font-size:18px}
+  .creator-pill{font-size:11px;padding:6px 12px}
+  .sound-btn{width:34px;height:34px;font-size:14px}
+  .content{padding:22px 18px}
+  .intro-content h2{font-size:22px}
+  .feature-grid{grid-template-columns:1fr;gap:8px}
+  .feature-card{padding:11px 13px;font-size:13px}
+  .question-text{font-size:16.5px}
+  .question-text.long{font-size:14px}
+  .q-image{padding:8px;margin:12px 0}
+  .q-image svg{max-height:220px}
+  .option{font-size:14px;padding:12px 14px;gap:11px}
+  .option .badge{width:26px;height:26px;flex:0 0 26px;font-size:12px}
+  .result-content{padding:34px 20px}
+  .score-ring{width:140px;height:140px}
+  .score-ring .num{font-size:34px}
+  .window-title{margin-left:-44px;font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  #bgCanvas{display:none}
+  .orb{animation:none}
+  .btn::after,.progress-fill::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wallpaper"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid-overlay"></div>
+<canvas id="bgCanvas"></canvas>
+<div class="sparkle sparkle-1">✦</div>
+<div class="sparkle sparkle-2">✧</div>
+<div class="sparkle sparkle-3">✦</div>
+<div class="sparkle sparkle-4">✧</div>
+<div class="sparkle sparkle-5">✦</div>
+<div class="burst-layer" id="burstLayer"></div>
+
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1 class="brand-title">Ôn Tập Kiến Thức</h1>
+        <div class="brand-sub">Vật lí 11 · Học kì I · Trọn bộ Đề 01–06</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="sound-btn" id="soundBtn" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
+      <div class="creator-pill">Người tạo: <strong>NgTien Phat</strong></div>
+    </div>
+  </header>
+
+  <section id="intro" class="window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Giới thiệu</div>
+    </div>
+    <div class="content intro-content">
+      <h2>Chào mừng đến phòng ôn tập Vật lí 11</h2>
+      <p>Đã cập nhật đầy đủ <strong>120 câu</strong> gồm toàn bộ Phần I (trắc nghiệm 4 đáp án) và Phần II (Đúng/Sai) của <strong>Đề 01, 02, 03, 04, 05, 06</strong>. Mỗi lần làm, câu hỏi và phương án được xáo trộn ngẫu nhiên.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📐</div>
+          <div class="feature-text">6 Đề · 72 câu TN<small>12 câu/đề × 6 đề</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Đúng / Sai đầy đủ<small>48 ý tách riêng biệt</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <div class="feature-text">Đồ thị & hình vẽ<small>Vẽ lại đầy đủ bằng SVG</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔊</div>
+          <div class="feature-text">Âm thanh & hiệu ứng<small>Chime đúng · nhẹ nhàng khi sai</small></div>
+        </div>
+      </div>
+      <button class="btn" id="startBtn">Bắt đầu ôn tập</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="window hidden">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Đang làm bài</div>
+      <button class="mini-btn" id="resetBtn">↺ Làm lại</button>
+    </div>
+    <div class="content">
+      <div class="quiz-meta">
+        <span id="qCounter">Câu 1 / 120</span>
+        <span id="scoreLive">Điểm: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="q-type-badge" id="qTypeBadge"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="q-image hidden" id="qImage"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-row"><button class="next-btn hidden" id="nextBtn">Câu tiếp theo →</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="window hidden">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Kết quả</div>
+    </div>
+    <div class="content result-content">
+      <div class="score-ring" id="scoreRing"><span class="num">0%</span></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMsg"></p>
+      <div class="result-score">Bạn đúng <strong id="resultScore">0/120</strong> câu</div>
+      <button class="btn" id="retryBtn">Làm lại từ đầu</button>
+    </div>
+  </section>
+
+  <footer class="footer">© <strong>NgTien Phat</strong> · Ôn Tập Kiến Thức · Vật lí 11 HKI</footer>
+</div>
+
+<script>
+/* ==================== NỀN HẠT CANVAS ==================== */
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ canvas.style.display = 'none'; return; }
+  let W = 0, H = 0, DPR = 1, parts = [], raf = null, last = 0;
+  function init(){
+    const count = W < 600 ? 24 : W < 1000 ? 40 : 58;
+    parts = Array.from({length: count}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * 0.22, vy: (Math.random() - .5) * 0.22 - 0.03,
+      r: 0.7 + Math.random() * 1.9, a: 0.18 + Math.random() * 0.5,
+      tw: Math.random() * Math.PI * 2, ts: 0.006 + Math.random() * 0.012
+    }));
+  }
+  function resize(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    init();
+  }
+  function frame(t){
+    if(!raf) return;
+    const dt = Math.max(1, Math.min(50, t - last || 16)); last = t;
+    ctx.clearRect(0, 0, W, H);
+    if(W >= 600){
+      for(let i = 0; i < parts.length; i++){
+        for(let j = i + 1; j < parts.length; j++){
+          const a = parts[i], b = parts[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if(d2 < 120 * 120){
+            const alpha = (1 - Math.sqrt(d2) / 120) * 0.10;
+            ctx.strokeStyle = 'rgba(150,190,255,' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+    }
+    for(const p of parts){
+      p.x += p.vx * (dt / 16); p.y += p.vy * (dt / 16);
+      if(p.x < -10) p.x = W + 10; if(p.x > W + 10) p.x = -10;
+      if(p.y < -10) p.y = H + 10; if(p.y > H + 10) p.y = -10;
+      p.tw += p.ts * (dt / 16);
+      const alpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
+      ctx.beginPath(); ctx.fillStyle = 'rgba(190,220,255,' + alpha.toFixed(3) + ')';
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+  window.addEventListener('resize', resize, {passive:true});
+  document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); else start(); });
+  resize(); start();
+})();
+
+/* ==================== ÂM THANH ==================== */
+let soundOn = true;
+try { soundOn = localStorage.getItem('vl11_sound') !== 'off'; } catch(e){}
+let actx = null;
+function ensureAudio(){
+  if(!soundOn) return null;
+  try{
+    if(!actx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      actx = new AC();
+    }
+    if(actx.state === 'suspended') actx.resume();
+    return actx;
+  }catch(e){ return null; }
+}
+function beep(freq, start, dur, type, vol, glideTo){
+  const ctx = ensureAudio(); if(!ctx) return;
+  try{
+    const t0 = ctx.currentTime + start;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if(glideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(40, glideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+  }catch(e){}
+}
+function playCorrect(){ beep(783.99, 0, .14, 'sine', .11); beep(1046.5, .07, .18, 'sine', .10); beep(1567.98, .13, .24, 'triangle', .045); }
+function playWrong(){ beep(329.63, 0, .18, 'triangle', .09, 246.94); beep(246.94, .13, .30, 'triangle', .085, 184.997); }
+function playStart(){ beep(523.25, 0, .12, 'sine', .08, 783.99); }
+function playTick(){ beep(520, 0, .045, 'sine', .035); }
+function playWin(){ [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, i * .09, .26, 'sine', .085)); }
+function playEncourage(){ beep(392, 0, .16, 'sine', .07); beep(523.25, .12, .24, 'sine', .07); }
+
+/* ==================== HÌNH MINH HOẠ (SVG) ==================== */
+const SVG_DE1_C1 = `
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="20" y1="110" x2="480" y2="110" stroke="rgba(255,255,255,.45)" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <path d="M 30 110 Q 65 30, 110 70 T 190 110 T 270 150 T 350 110 T 430 70 T 470 110"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <circle cx="110" cy="70" r="4" fill="#ffd60a"/>
+  <circle cx="350" cy="70" r="4" fill="#ffd60a"/>
+  <line x1="110" y1="40" x2="350" y2="40" stroke="#fff" stroke-width="1.5"/>
+  <line x1="110" y1="35" x2="110" y2="45" stroke="#fff" stroke-width="1.5"/>
+  <line x1="350" y1="35" x2="350" y2="45" stroke="#fff" stroke-width="1.5"/>
+  <text x="230" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">40 cm</text>
+  <line x1="390" y1="70" x2="390" y2="110" stroke="#ff9f0a" stroke-width="1.5"/>
+  <line x1="383" y1="70" x2="397" y2="70" stroke="#ff9f0a" stroke-width="1.5"/>
+  <line x1="383" y1="110" x2="397" y2="110" stroke="#ff9f0a" stroke-width="1.5"/>
+  <text x="412" y="95" fill="#ffb340" font-size="13" font-weight="700">3 cm</text>
+  <text x="250" y="185" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="11">Hình 1 · Sóng hình sin trên dây đàn hồi</text>
+</svg>`;
+
+const SVG_DE2_C1 = `
+<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lưới ô vuông -->
+  <g stroke="rgba(255,255,255,.15)" stroke-width="1">
+    <line x1="50" y1="30" x2="450" y2="30"/>
+    <line x1="50" y1="60" x2="450" y2="60"/>
+    <line x1="50" y1="90" x2="450" y2="90"/>
+    <line x1="50" y1="120" x2="450" y2="120"/>
+    <line x1="50" y1="150" x2="450" y2="150"/>
+    <line x1="50" y1="30" x2="50" y2="150"/>
+    <line x1="100" y1="30" x2="100" y2="150"/>
+    <line x1="150" y1="30" x2="150" y2="150"/>
+    <line x1="200" y1="30" x2="200" y2="150"/>
+    <line x1="250" y1="30" x2="250" y2="150"/>
+    <line x1="300" y1="30" x2="300" y2="150"/>
+    <line x1="350" y1="30" x2="350" y2="150"/>
+    <line x1="400" y1="30" x2="400" y2="150"/>
+    <line x1="450" y1="30" x2="450" y2="150"/>
+  </g>
+  <!-- Trục giữa đậm -->
+  <line x1="40" y1="90" x2="460" y2="90" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+  <!-- Sóng: 1 chu kì = 4 ô = 200px? 4 ô = 4*25=100px nếu 1 ô 25px; ở đây khoảng cách ô = 50px là 1ms? Chờ: 4 ô = 4ms -> vẽ 1 chu kì ứng với 4 ô (200px) -->
+  <path d="M 50 90 Q 75 30, 100 30 T 150 90 T 200 150 T 250 150 T 300 90 T 350 30 T 400 30 T 450 90"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <text x="250" y="176" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Màn hình dao động kí · Mỗi ô ngang = 1 ms · 1 chu kì = 4 ô (4 ms)</text>
+</svg>`;
+
+const SVG_DE3_C4 = `
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="100" x2="460" y2="100" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="30" x2="50" y2="170" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="55" x2="440" y2="55" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <line x1="50" y1="145" x2="440" y2="145" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <text x="34" y="60" fill="#fff" font-size="11">+4</text>
+  <text x="34" y="150" fill="#fff" font-size="11">−4</text>
+  <text x="28" y="105" fill="#fff" font-size="11">0</text>
+  <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
+  <!-- Chu kì T = 2s: từ 0s (đỉnh +4) -> 0.5s (0) -> 1s (-4) -> 1.5s (0) -> 2s (+4) -->
+  <path d="M 50 55 C 90 55, 115 145, 150 145 C 185 145, 210 55, 250 55 C 290 55, 315 145, 350 145 C 385 145, 410 55, 450 55"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <text x="50" y="185" fill="#fff" font-size="11">0</text>
+  <text x="150" y="185" fill="#fff" font-size="11">1,0</text>
+  <text x="250" y="185" fill="#fff" font-size="11">2,0</text>
+  <text x="350" y="185" fill="#fff" font-size="11">3,0</text>
+  <text x="445" y="185" fill="#fff" font-size="11">t(s)</text>
+</svg>`;
+
+const SVG_DE4_C3 = `
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="100" x2="460" y2="100" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="30" x2="50" y2="170" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="55" x2="440" y2="55" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <line x1="50" y1="145" x2="440" y2="145" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <text x="34" y="60" fill="#fff" font-size="11">+A</text>
+  <text x="34" y="150" fill="#fff" font-size="11">−A</text>
+  <text x="28" y="105" fill="#fff" font-size="11">0</text>
+  <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
+  <!-- T = 2s -->
+  <path d="M 50 100 C 75 30, 125 30, 150 100 C 175 170, 225 170, 250 100 C 275 30, 325 30, 350 100 C 375 170, 425 170, 450 100"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <text x="50" y="185" fill="#fff" font-size="11">0</text>
+  <text x="150" y="185" fill="#fff" font-size="11">1,0</text>
+  <text x="250" y="185" fill="#fff" font-size="11">2,0</text>
+  <text x="350" y="185" fill="#fff" font-size="11">3,0</text>
+  <text x="445" y="185" fill="#fff" font-size="11">t(s)</text>
+</svg>`;
+
+const SVG_DE5_C4 = `
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="100" x2="460" y2="100" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="30" x2="50" y2="170" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="55" x2="440" y2="55" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <line x1="50" y1="145" x2="440" y2="145" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <text x="34" y="60" fill="#fff" font-size="11">+4</text>
+  <text x="34" y="150" fill="#fff" font-size="11">−4</text>
+  <text x="28" y="105" fill="#fff" font-size="11">0</text>
+  <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
+  <!-- T = 3s: đỉnh tại 0s, 3s; tại t=0.5s (x=1/6 T) -> x = 4cos(2π/6) = 2cm -->
+  <path d="M 50 55 C 95 55, 125 145, 175 145 C 225 145, 255 55, 300 55 C 345 55, 375 145, 425 145 L 450 110"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <circle cx="83" cy="100" r="5" fill="#ffd60a"/>
+  <text x="83" y="85" text-anchor="middle" fill="#ffd60a" font-size="10">t=0,5s</text>
+  <text x="50" y="185" fill="#fff" font-size="11">0</text>
+  <text x="175" y="185" fill="#fff" font-size="11">1,5</text>
+  <text x="300" y="185" fill="#fff" font-size="11">3,0</text>
+  <text x="445" y="185" fill="#fff" font-size="11">t(s)</text>
+</svg>`;
+
+const SVG_DE6_C3 = `
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="100" x2="460" y2="100" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="30" x2="50" y2="170" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <line x1="50" y1="55" x2="440" y2="55" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <line x1="50" y1="145" x2="440" y2="145" stroke="rgba(255,255,255,.15)" stroke-dasharray="4,4"/>
+  <text x="34" y="60" fill="#fff" font-size="11">+6</text>
+  <text x="34" y="150" fill="#fff" font-size="11">−6</text>
+  <text x="28" y="105" fill="#fff" font-size="11">0</text>
+  <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
+  <!-- T = 0.8s => f = 1.25 Hz. 2 chu kì = 1.6s -->
+  <path d="M 50 55 C 80 55, 105 145, 135 145 C 165 145, 190 55, 220 55 C 250 55, 275 145, 305 145 C 335 145, 360 55, 390 55 C 420 55, 435 100, 450 130"
+        fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <text x="50" y="185" fill="#fff" font-size="11">0</text>
+  <text x="135" y="185" fill="#fff" font-size="11">0,4</text>
+  <text x="220" y="185" fill="#fff" font-size="11">0,8</text>
+  <text x="305" y="185" fill="#fff" font-size="11">1,2</text>
+  <text x="390" y="185" fill="#fff" font-size="11">1,6</text>
+  <text x="445" y="185" fill="#fff" font-size="11">t(s)</text>
+</svg>`;
+
+/* ==================== DỮ LIỆU 6 ĐỀ VẬT LÍ 11 HKI (120 CÂU) ==================== */
+const questions = [
+  /* ================= ĐỀ 01 ================= */
+  { type:"mc", context:"Đề 01 · Phần I · Câu 1", q:"Dao động điều hoà là dao động trong đó li độ của vật là một ... của thời gian.",
+    options:["hàm tan hoặc cot","hàm cosin (hay sin)","hàm bậc hai","hàm mũ"], answer:1 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 2", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng ω có đơn vị là",
+    options:["m.","s.","rad/s.","Hz."], answer:2 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 3", q:"Chu kì T của dao động điều hoà là",
+    options:["khoảng thời gian để vật thực hiện được một dao động.",
+             "số dao động mà vật thực hiện được trong một giây.",
+             "độ dịch chuyển cực đại của vật tính từ vị trí cân bằng.",
+             "độ dịch chuyển từ vị trí cân bằng đến vị trí của vật tại thời điểm t."], answer:0 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 4", q:"Một vật dao động điều hoà có chu kì T. Tần số f và tần số góc ω của dao động liên hệ với T theo các công thức",
+    options:["f = T; ω = 2πT.","f = 2π/T; ω = 1/T.","f = 1/T; ω = T/(2π).","f = 1/T; ω = 2π/T."], answer:3 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 5", q:"Vật dao động điều hoà theo phương trình x = Acos(ωt + φ). Biểu thức vận tốc của vật là",
+    options:["v = ωAcos(ωt + φ).","v = −ωAcos(ωt + φ).","v = −ωAsin(ωt + φ).","v = ωAsin(ωt + φ)."], answer:2 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 6", q:"Trong dao động điều hoà, phát biểu nào sau đây đúng về pha của li độ x, vận tốc v và gia tốc a?",
+    options:["Vận tốc sớm pha π/2 so với li độ, gia tốc ngược pha với li độ.",
+             "Vận tốc trễ pha π/2 so với li độ, gia tốc cùng pha với li độ.",
+             "Vận tốc ngược pha với li độ, gia tốc sớm pha π/2 so với li độ.",
+             "Vận tốc cùng pha với li độ, gia tốc ngược pha với vận tốc."], answer:0 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 7", q:"Theo SGK Vật lí 11, sóng cơ là",
+    options:["dao động lan truyền trong chân không.",
+             "chuyển động của các phần tử vật chất theo sóng.",
+             "dòng chuyển dời của vật chất từ nguồn ra xa.",
+             "những biến dạng cơ lan truyền trong một môi trường đàn hồi."], answer:3 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 8", q:"Sóng ngang là sóng trong đó các phần tử của môi trường dao động theo phương",
+    options:["trùng với phương truyền sóng.","vuông góc với phương truyền sóng.","thẳng đứng.","nằm ngang."], answer:1 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 9", q:"Khi sóng cơ truyền qua một môi trường, phát biểu nào sau đây đúng?",
+    options:["Các phần tử môi trường chuyển động theo sóng ra xa nguồn.",
+             "Sóng truyền đi cùng với các phần tử vật chất của môi trường.",
+             "Sóng mang năng lượng đi xa mà không mang các phần tử vật chất đi cùng.",
+             "Sóng không truyền năng lượng."], answer:2 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 10", q:"Sóng âm truyền trong không khí là sóng dọc vì",
+    options:["các phần tử không khí dao động theo phương trùng với phương truyền sóng, tạo thành các vùng nén và dãn.",
+             "các phần tử không khí dao động theo phương vuông góc với phương truyền sóng.",
+             "sóng âm truyền được trong chân không.",
+             "sóng âm không mang năng lượng."], answer:0 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 11", q:"Hai nguồn sóng được gọi là hai nguồn kết hợp khi hai nguồn đó",
+    options:["có cùng biên độ và cùng pha ban đầu.",
+             "có cùng tần số và cùng biên độ.",
+             "dao động cùng phương và cùng chu kì.",
+             "dao động cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian."], answer:3 },
+  { type:"mc", context:"Đề 01 · Phần I · Câu 12", q:"Trong sóng dừng, điểm luôn đứng yên (không dao động) được gọi là",
+    options:["bụng sóng.","nút sóng.","ngọn sóng.","lõm sóng."], answer:1 },
+
+  { type:"tf", context:"Đề 01 · Phần II · Câu 1 · Hình 1 mô tả hình dạng của một sợi dây đàn hồi có sóng hình sin truyền qua tại một thời điểm; đường nét đứt là vị trí cân bằng của dây.",
+    img: SVG_DE1_C1, q:"Từ hình vẽ, bước sóng của sóng là λ = 40 cm.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 1 · Hình 1 mô tả hình dạng của một sợi dây đàn hồi có sóng hình sin truyền qua tại một thời điểm; đường nét đứt là vị trí cân bằng của dây.",
+    img: SVG_DE1_C1, q:"Biên độ của sóng là 6 cm.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 1 · Hình 1 mô tả hình dạng của một sợi dây đàn hồi có sóng hình sin truyền qua tại một thời điểm; đường nét đứt là vị trí cân bằng của dây.",
+    img: SVG_DE1_C1, q:"Chu kì sóng bằng chu kì dao động của nguồn sóng.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 1 · Hình 1 mô tả hình dạng của một sợi dây đàn hồi có sóng hình sin truyền qua tại một thời điểm; đường nét đứt là vị trí cân bằng của dây.",
+    img: SVG_DE1_C1, q:"Khi tốc độ truyền sóng không đổi, nếu tần số của nguồn tăng gấp đôi thì bước sóng giảm đi một nửa.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
+    q:"Sóng điện từ là điện từ trường lan truyền trong không gian.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
+    q:"Trong thang sóng điện từ, tia gamma có bước sóng lớn nhất.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
+    q:"Theo thứ tự bước sóng giảm dần, các sóng điện từ được sắp xếp: sóng vô tuyến, vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
+    q:"Thợ hàn phải đeo mặt nạ vì hồ quang điện phát ra tia tử ngoại mạnh, có hại cho mắt.", options:["Đúng","Sai"], answer:0 },
+
+  /* ================= ĐỀ 02 ================= */
+  { type:"mc", context:"Đề 02 · Phần I · Câu 1", q:"Đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà có dạng",
+    options:["đường thẳng.","đường parabol.","đường hypebol.","đường hình sin."], answer:3 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 2", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng (ωt + φ) được gọi là",
+    options:["pha của dao động tại thời điểm t.","biên độ của dao động.","tần số góc của dao động.","pha ban đầu của dao động."], answer:0 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 3", q:"Tần số f của dao động điều hoà là",
+    options:["khoảng thời gian để vật thực hiện được một dao động.",
+             "độ dịch chuyển cực đại của vật tính từ vị trí cân bằng.",
+             "số dao động mà vật thực hiện được trong một giây.",
+             "độ dịch chuyển từ vị trí cân bằng đến vị trí của vật tại thời điểm t."], answer:2 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 4", q:"Một vật dao động điều hoà với tần số góc ω. Chu kì dao động của vật là",
+    options:["T = ω/(2π).","T = 2π/ω.","T = 2πω.","T = π/ω."], answer:1 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 5", q:"Gia tốc của vật dao động điều hoà có li độ x và tần số góc ω được tính theo công thức",
+    options:["a = −ω²x.","a = ωx.","a = −ωx.","a = ω²x."], answer:0 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 6", q:"Phát biểu nào sau đây về vật dao động điều hoà là đúng?",
+    options:["Tại vị trí cân bằng, gia tốc có độ lớn cực đại.",
+             "Tại vị trí cân bằng, vận tốc bằng 0.",
+             "Tại vị trí biên, vận tốc bằng 0 và gia tốc có độ lớn cực đại.",
+             "Tại vị trí biên, vận tốc và gia tốc đều bằng 0."], answer:2 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 7", q:"Bước sóng λ của sóng cơ là",
+    options:["khoảng thời gian để hai ngọn sóng liên tiếp chạy qua một điểm.",
+             "khoảng cách giữa hai ngọn sóng liên tiếp.",
+             "tốc độ lan truyền biến dạng trong môi trường.",
+             "số ngọn sóng đi qua một điểm trong một đơn vị thời gian."], answer:1 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 8", q:"Sóng dọc là sóng trong đó các phần tử của môi trường dao động theo phương",
+    options:["vuông góc với phương truyền sóng.","thẳng đứng.","hợp với phương truyền sóng một góc 45°.","trùng với phương truyền sóng."], answer:3 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 9", q:"Quá trình truyền sóng cơ là quá trình truyền",
+    options:["năng lượng.","các phần tử vật chất của môi trường.","khối lượng của nguồn sóng.","điện tích của nguồn sóng."], answer:0 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 10", q:"Thả một miếng xốp nhỏ lên mặt nước. Khi có sóng truyền qua, miếng xốp",
+    options:["chạy ra xa nguồn cùng với sóng.",
+             "dao động lên xuống tại chỗ quanh vị trí cân bằng, còn biến dạng của mặt nước lan truyền đi.",
+             "đứng yên vì sóng không truyền năng lượng cho nó.",
+             "chuyển động theo đường tròn quanh nguồn sóng."], answer:1 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 11", q:"Trong hiện tượng giao thoa của hai sóng kết hợp, tại điểm mà hai sóng luôn ngược pha thì",
+    options:["phần tử môi trường dao động mạnh nhất.",
+             "phần tử môi trường dao động với biên độ bằng biên độ của mỗi sóng.",
+             "phần tử môi trường đứng yên.",
+             "phần tử môi trường dao động cùng pha với nguồn."], answer:2 },
+  { type:"mc", context:"Đề 02 · Phần I · Câu 12", q:"Khoảng cách giữa hai nút sóng liên tiếp trong sóng dừng bằng",
+    options:["λ.","2λ.","λ/4.","λ/2."], answer:3 },
+
+  { type:"tf", context:"Đề 02 · Phần II · Câu 1 · Hình 1 là hình ảnh dao động của một phần tử không khí có sóng âm truyền qua, quan sát trên màn hình dao động kí. Mỗi ô theo phương ngang ứng với 1 ms.",
+    img: SVG_DE2_C1, q:"Từ hình ảnh trên màn hình, chu kì của sóng là T = 4 ms.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 1 · Hình 1 là hình ảnh dao động của một phần tử không khí có sóng âm truyền qua, quan sát trên màn hình dao động kí. Mỗi ô theo phương ngang ứng với 1 ms.",
+    img: SVG_DE2_C1, q:"Tần số của sóng là 500 Hz.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 1 · Hình 1 là hình ảnh dao động của một phần tử không khí có sóng âm truyền qua, quan sát trên màn hình dao động kí. Mỗi ô theo phương ngang ứng với 1 ms.",
+    img: SVG_DE2_C1, q:"Sóng cơ truyền được cả trong chân không.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 1 · Hình 1 là hình ảnh dao động của một phần tử không khí có sóng âm truyền qua, quan sát trên màn hình dao động kí. Mỗi ô theo phương ngang ứng với 1 ms.",
+    img: SVG_DE2_C1, q:"Nếu sóng truyền trong không khí với tốc độ 340 m/s thì bước sóng của sóng này là 1,36 m.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
+    q:"Ánh sáng nhìn thấy là sóng điện từ có bước sóng trong chân không từ 0,38 μm đến 0,76 μm.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
+    q:"Tia X có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
+    q:"Trong chân không, sóng điện từ truyền với tốc độ bằng tốc độ ánh sáng, c = 3.10⁸ m/s.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
+    q:"Ánh sáng đỏ có tần số lớn hơn ánh sáng tím vì ánh sáng đỏ có bước sóng lớn hơn.", options:["Đúng","Sai"], answer:1 },
+
+  /* ================= ĐỀ 03 ================= */
+  { type:"mc", context:"Đề 03 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng A được gọi là",
+    options:["pha ban đầu của dao động.","biên độ dao động.","tần số góc của dao động.","chu kì của dao động."], answer:1 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 2", q:"Trong hệ SI, đơn vị của tần số f của dao động điều hoà là",
+    options:["rad/s.","s.","Hz.","m."], answer:2 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 3", q:"Một vật thực hiện 30 dao động toàn phần trong 15 s. Tần số dao động của vật là",
+    options:["2 Hz.","0,5 Hz.","15 Hz.","45 Hz."], answer:0 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 4", q:"Hình bên là đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà. Biên độ và chu kì dao động của vật là",
+    img: SVG_DE3_C4,
+    options:["A = 8 cm; T = 2 s.","A = 4 cm; T = 1 s.","A = 8 cm; T = 1 s.","A = 4 cm; T = 2 s."], answer:3 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 5", q:"Vật dao động điều hoà với biên độ A và tần số góc ω. Tốc độ cực đại của vật là",
+    options:["v = ω²A.","v = ωA.","v = A/ω.","v = ωA²."], answer:1 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 6", q:"Trong dao động điều hoà, đại lượng nào sau đây không thay đổi theo thời gian?",
+    options:["Li độ.","Vận tốc.","Biên độ.","Gia tốc."], answer:2 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 7", q:"Biểu thức liên hệ giữa tốc độ truyền sóng v, bước sóng λ và chu kì T của sóng là",
+    options:["v = λT.","v = T/λ.","v = λ²/T.","v = λ/T."], answer:3 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 8", q:"Sóng ngang truyền được trong môi trường nào sau đây?",
+    options:["Chất rắn và trên bề mặt chất lỏng.","Chất khí.","Bên trong chất lỏng.","Chân không."], answer:0 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 9", q:"Khi sóng cơ truyền đi trong một môi trường, sóng mang theo",
+    options:["các phần tử vật chất của môi trường.","năng lượng của nguồn dao động.","cả phần tử vật chất lẫn năng lượng.","tần số của môi trường."], answer:1 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 10", q:"Sóng nào sau đây là sóng dọc?",
+    options:["Sóng truyền trên sợi dây đàn hồi căng ngang.","Sóng trên mặt nước.","Sóng điện từ.","Sóng âm truyền trong không khí."], answer:3 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 11", q:"Trong hiện tượng giao thoa của hai sóng kết hợp, tại điểm mà hai sóng luôn cùng pha thì phần tử môi trường dao động",
+    options:["đứng yên.","với biên độ bằng biên độ của mỗi sóng.","với biên độ cực đại.","với biên độ nhỏ hơn biên độ của mỗi sóng."], answer:2 },
+  { type:"mc", context:"Đề 03 · Phần I · Câu 12", q:"Điều kiện để có sóng dừng trên sợi dây đàn hồi có hai đầu cố định là chiều dài dây bằng",
+    options:["một số nguyên lần nửa bước sóng.","một số nguyên lần bước sóng.","một số lẻ lần nửa bước sóng.","một số lẻ lần một phần tư bước sóng."], answer:0 },
+
+  { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
+    q:"Tốc độ truyền sóng phụ thuộc vào tần số dao động của nguồn.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
+    q:"Các phần tử môi trường khi có sóng truyền qua dao động quanh vị trí cân bằng của chúng.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
+    q:"Bước sóng bằng quãng đường mà sóng truyền được trong một chu kì.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
+    q:"Sóng truyền trên mặt nước với tốc độ 0,5 m/s và tần số 2 Hz thì bước sóng của sóng là 0,25 m.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Ánh sáng nhìn thấy là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Sóng điện từ không truyền được trong chân không.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Trong chân không, sóng điện từ có bước sóng càng ngắn thì tần số càng lớn.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Tia hồng ngoại được dùng trong bộ điều khiển từ xa của tivi.", options:["Đúng","Sai"], answer:0 },
+
+  /* ================= ĐỀ 04 ================= */
+  { type:"mc", context:"Đề 04 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng φ được gọi là",
+    options:["biên độ dao động.","tần số góc của dao động.","pha ban đầu của dao động.","li độ của dao động."], answer:2 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 2", q:"Quãng đường vật dao động điều hoà đi được trong một chu kì bằng",
+    options:["bốn lần biên độ.","hai lần biên độ.","một lần biên độ.","tám lần biên độ."], answer:0 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 3", q:"Hình bên là đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà. Tần số dao động của vật là",
+    img: SVG_DE4_C3,
+    options:["0,5 Hz.","2,0 Hz.","6 Hz.","1,0 Hz."], answer:0 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 4", q:"Một vật dao động điều hoà có chu kì T = 0,5 s. Tần số góc của vật là",
+    options:["2π rad/s.","4π rad/s.","π/2 rad/s.","0,5π rad/s."], answer:1 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 5", q:"Vật dao động điều hoà với biên độ A và tần số góc ω. Độ lớn gia tốc cực đại của vật là",
+    options:["ω²A.","ωA.","A/ω².","ωA²."], answer:0 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 6", q:"Trong dao động điều hoà, gia tốc sớm pha so với vận tốc một góc",
+    options:["0.","π.","2π.","π/2."], answer:3 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 7", q:"Chu kì của sóng là",
+    options:["thời gian sóng truyền đi được 1 m.",
+             "khoảng thời gian để hai ngọn sóng liên tiếp chạy qua một điểm.",
+             "số ngọn sóng đi qua một điểm trong 1 s.",
+             "khoảng cách giữa hai ngọn sóng liên tiếp."], answer:1 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 8", q:"Sóng dọc truyền được trong môi trường nào sau đây?",
+    options:["Chỉ trong chất rắn.","Chỉ trong chất khí.","Trong chất rắn, chất lỏng và chất khí.","Trong chân không."], answer:2 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 9", q:"Khi sóng cơ truyền đi, năng lượng của sóng được truyền từ phần tử này sang phần tử khác nhờ",
+    options:["tương tác giữa các phần tử của môi trường.",
+             "sự dịch chuyển của các phần tử môi trường từ nguồn ra xa.",
+             "sự thay đổi khối lượng của môi trường.",
+             "sự thay đổi tần số của nguồn sóng."], answer:0 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 10", q:"Một sóng cơ lan truyền trên sợi dây đàn hồi căng ngang, theo phương ngang. Các phần tử của dây dao động theo phương",
+    options:["ngang, trùng với phương truyền sóng.","thẳng đứng, vuông góc với phương truyền sóng.","hợp với phương truyền sóng một góc 45°.","mọi phương trong không gian."], answer:1 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 11", q:"Giao thoa sóng là",
+    options:["sự lan truyền của hai sóng trong cùng một môi trường.",
+             "sự phản xạ của sóng khi gặp vật cản.",
+             "sự tổng hợp của hai sóng bất kì trong không gian.",
+             "sự tổng hợp của hai sóng kết hợp trong không gian, trong đó có những chỗ biên độ dao động được tăng cường hoặc bị giảm bớt."], answer:3 },
+  { type:"mc", context:"Đề 04 · Phần I · Câu 12", q:"Trong hiện tượng sóng dừng, bụng sóng là những điểm",
+    options:["luôn đứng yên.","dao động với biên độ cực đại.","dao động ngược pha với nguồn.","có biên độ dao động bằng 0."], answer:1 },
+
+  { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
+    q:"Sóng cơ là những biến dạng cơ lan truyền trong môi trường đàn hồi.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
+    q:"Tần số của sóng thay đổi khi sóng truyền từ môi trường này sang môi trường khác.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
+    q:"Bước sóng là khoảng cách giữa hai ngọn sóng liên tiếp.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
+    q:"Nếu tốc độ truyền sóng không đổi và chu kì sóng tăng gấp đôi thì bước sóng giảm đi một nửa.", options:["Đúng","Sai"], answer:1 },
+
+  { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Sóng vô tuyến, ánh sáng nhìn thấy và tia X đều là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Tia hồng ngoại có bước sóng ngắn hơn bước sóng của ánh sáng tím.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Ánh sáng nhìn thấy là một phần của thang sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
+    q:"Tia X có bước sóng rất ngắn nên được dùng trong y học để chụp chẩn đoán hình ảnh.", options:["Đúng","Sai"], answer:0 },
+
+  /* ================= ĐỀ 05 ================= */
+  { type:"mc", context:"Đề 05 · Phần I · Câu 1", q:"Pha của dao động điều hoà tại thời điểm t cho biết",
+    options:["biên độ dao động.",
+             "trạng thái dao động (vị trí và chiều chuyển động) của vật tại thời điểm t.",
+             "tần số dao động.",
+             "chu kì dao động."], answer:1 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 2", q:"Một vật dao động điều hoà theo phương trình x = 8cos(2πt − π/3) cm. Pha ban đầu của dao động là",
+    options:["2π rad.","8 rad.","−π/3 rad.","π/3 rad."], answer:2 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 3", q:"Khi tần số của một dao động điều hoà tăng gấp đôi thì chu kì của dao động",
+    options:["tăng gấp đôi.","không đổi.","tăng gấp bốn lần.","giảm đi một nửa."], answer:3 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 4", q:"Hình bên là đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà. Biên độ và li độ của vật tại thời điểm t = 0,5 s là",
+    img: SVG_DE5_C4,
+    options:["A = 4 cm; x = 2 cm.","A = 4 cm; x = −2 cm.","A = 8 cm; x = 2 cm.","A = 2 cm; x = 4 cm."], answer:0 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 5", q:"Một vật dao động điều hoà theo phương trình x = Acos(ωt + φ). Biểu thức gia tốc của vật là",
+    options:["a = −ω²Acos(ωt + φ).","a = ω²Acos(ωt + φ).","a = −ωAsin(ωt + φ).","a = −ω²Asin(ωt + φ)."], answer:0 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 6", q:"Trong dao động điều hoà, phát biểu nào sau đây đúng khi nói về pha của vận tốc v và gia tốc a?",
+    options:["Vận tốc sớm pha π/2 so với gia tốc.","Vận tốc ngược pha với gia tốc.","Vận tốc trễ pha π/2 so với gia tốc.","Vận tốc cùng pha với gia tốc."], answer:2 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 7", q:"Tốc độ truyền sóng cơ trong một môi trường phụ thuộc vào",
+    options:["tần số của nguồn sóng.","biên độ của sóng.","năng lượng của sóng.","bản chất của môi trường truyền sóng."], answer:3 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 8", q:"Để phân loại sóng ngang và sóng dọc, người ta dựa vào",
+    options:["tốc độ truyền sóng và bước sóng.","phương truyền sóng và tần số sóng.","phương dao động và phương truyền sóng.","phương dao động và tốc độ truyền sóng."], answer:2 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 9", q:"Khi gõ vào một đầu của thanh thép dài, đầu kia của thanh cũng rung động. Hiện tượng này chứng tỏ",
+    options:["sóng truyền đi mang theo vật chất của thanh.",
+             "có sự truyền dao động (năng lượng) cơ học trong thanh thép.",
+             "dao động chỉ tồn tại tại nguồn phát.",
+             "âm thanh không phải là sóng cơ."], answer:1 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 10", q:"Phát biểu nào sau đây về sóng ngang và sóng dọc là đúng?",
+    options:["Sóng dọc truyền được trong chất khí, còn sóng ngang thì không.",
+             "Sóng ngang có các phần tử dao động theo phương trùng với phương truyền sóng.",
+             "Sóng dọc chỉ truyền được trên bề mặt chất lỏng.",
+             "Sóng ngang và sóng dọc đều truyền được trong chân không."], answer:0 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 11", q:"Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng vân là khoảng cách giữa",
+    options:["hai khe S₁ và S₂.","vân sáng trung tâm và vân tối thứ nhất.","hai vân sáng bậc k và bậc (k + 2).","hai vân sáng liên tiếp."], answer:3 },
+  { type:"mc", context:"Đề 05 · Phần I · Câu 12", q:"Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách từ một bụng sóng đến nút sóng gần nó nhất bằng",
+    options:["λ/2.","λ/4.","λ.","2λ."], answer:1 },
+
+  { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
+    q:"Chu kì dao động của thuyền là 2,5 s.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
+    q:"Tốc độ truyền sóng trên mặt hồ là 15 m/s.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
+    q:"Bước sóng của sóng là 3,75 m.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
+    q:"Nếu thuyền dao động nhanh hơn (tần số tăng) còn tốc độ truyền sóng không đổi thì khoảng cách giữa hai ngọn sóng liên tiếp giảm.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
+    q:"Sóng vô tuyến và tia hồng ngoại có bước sóng lớn hơn bước sóng của ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
+    q:"Tia tử ngoại có tần số nhỏ hơn tần số của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
+    q:"Bức xạ có bước sóng 0,2 μm là ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
+    q:"Bức xạ có bước sóng 0,6 μm có tần số 5.10¹⁴ Hz (lấy c = 3.10⁸ m/s).", options:["Đúng","Sai"], answer:0 },
+
+  /* ================= ĐỀ 06 ================= */
+  { type:"mc", context:"Đề 06 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ) với x tính bằng mét, mét (m) là đơn vị của đại lượng",
+    options:["tần số góc ω.","pha dao động (ωt + φ).","biên độ A.","chu kì T."], answer:2 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 2", q:"Một vật dao động điều hoà theo phương trình x = 5cos(10πt + π/6) cm. Tần số của dao động là",
+    options:["5 Hz.","10π Hz.","10 Hz.","5π Hz."], answer:0 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 3", q:"Hình bên là đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà. Biên độ và tần số dao động của vật là",
+    img: SVG_DE6_C3,
+    options:["A = 6 cm; f = 0,8 Hz.","A = 12 cm; f = 1,25 Hz.","A = 12 cm; f = 0,8 Hz.","A = 6 cm; f = 1,25 Hz."], answer:3 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 4", q:"Một vật dao động điều hoà với tần số 2,5 Hz. Tần số góc của dao động là",
+    options:["2,5π rad/s.","5π rad/s.","5 rad/s.","π/5 rad/s."], answer:1 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 5", q:"Một vật dao động điều hoà có tần số góc ω. Tỉ số giữa gia tốc a và li độ x của vật (a/x) luôn bằng",
+    options:["ω.","−ω².","ω².","−ω."], answer:1 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 6", q:"Trong dao động điều hoà, cặp đại lượng nào sau đây biến thiên ngược pha với nhau?",
+    options:["Li độ và vận tốc.","Vận tốc và gia tốc.","Biên độ và li độ.","Li độ và gia tốc."], answer:3 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 7", q:"Sóng cơ lan truyền trong môi trường đàn hồi với tốc độ v không đổi. Khi tần số sóng tăng lên 2 lần thì bước sóng",
+    options:["giảm đi 2 lần.","tăng lên 2 lần.","không đổi.","tăng lên 1,5 lần."], answer:0 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 8", q:"Sóng dọc là sóng có phương dao động của các phần tử môi trường",
+    options:["vuông góc với phương truyền sóng.","trùng với phương truyền sóng.","nằm ngang.","thẳng đứng."], answer:1 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 9", q:"Khi sóng biển đến gần bờ, sóng nâng thuyền lên rồi hạ xuống. Hiện tượng này chứng tỏ",
+    options:["sóng mang các phần tử nước đi ra xa nguồn.","sóng không mang năng lượng.","sóng truyền năng lượng cho vật nổi trên mặt nước.","sóng chỉ dao động tại nguồn."], answer:2 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 10", q:"Trong sóng dọc, khoảng cách giữa hai vùng nén liên tiếp bằng",
+    options:["λ/2.","λ/4.","λ.","2λ."], answer:2 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 11", q:"Trong thí nghiệm Y-âng về giao thoa ánh sáng với ánh sáng đơn sắc có bước sóng λ, khoảng cách giữa hai khe là a, khoảng cách từ hai khe đến màn là D. Khoảng vân i được tính bằng công thức",
+    options:["i = λD/a.","i = λa/D.","i = aD/λ.","i = λ/(aD)."], answer:0 },
+  { type:"mc", context:"Đề 06 · Phần I · Câu 12", q:"Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách giữa hai bụng sóng liên tiếp bằng",
+    options:["λ.","2λ.","λ/4.","λ/2."], answer:3 },
+
+  { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
+    q:"Chu kì của sóng là 0,4 s.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
+    q:"Bước sóng của sóng là 0,4 m.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
+    q:"Hai điểm gần nhau nhất trên phương truyền sóng dao động cùng pha cách nhau 0,2 m.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
+    q:"Hai điểm trên phương truyền sóng cách nhau 0,6 m dao động ngược pha nhau.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
+    q:"Trong các bức xạ ở bảng, sóng phát thanh FM có bước sóng dài nhất.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
+    q:"Sóng Wi-Fi trong bảng có bước sóng xấp xỉ 12,5 cm.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
+    q:"Tia X trong bảng có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
+    q:"Tia hồng ngoại trong bảng có bước sóng 1 μm.", options:["Đúng","Sai"], answer:0 }
+];
+
+/* ==================== TIỆN ÍCH ==================== */
+const LETTERS = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const praise = ["Tuyệt vời!","Bạn giỏi lắm!","Chính xác!","Xuất sắc!","Đúng rồi!"];
+const consoleMsg = [
+  "Không sao đâu, sai để nhớ lâu hơn mà.",
+  "Đừng buồn nhé, câu sau bạn sẽ làm được!",
+  "Cố lên, kiến thức cần thời gian để thấm.",
+  "Sai một câu chưa nói lên điều gì, tiếp tục nào!",
+  "Mỗi lỗi sai là một bước tiến của bạn."
+];
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function prepareQuiz(){
+  return shuffle(questions).map(q => {
+    if(q.type === 'tf') return q;
+    const tagged = q.options.map((text, i) => ({ text, isCorrect: i === q.answer }));
+    const mixed = shuffle(tagged);
+    const newAnswer = mixed.findIndex(o => o.isCorrect);
+    return { ...q, options: mixed.map(o => o.text), answer: newAnswer };
+  });
+}
+
+const burstLayer = $('#burstLayer');
+function burstAt(x, y, opts){
+  if(reduceMotion) return;
+  opts = opts || {};
+  const colors = ['#5ac8fa','#bf5af2','#ffd60a','#30d158','#ff9f0a','#ffffff'];
+  const count = opts.count === undefined ? 14 : opts.count;
+  for(let i = 0; i < count; i++){
+    const p = document.createElement('span');
+    p.className = 'burst-piece';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 90;
+    const dx = Math.cos(ang) * dist;
+    const dy = Math.sin(ang) * dist - 20;
+    const size = 6 + Math.random() * 5;
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.width = size + 'px'; p.style.height = size + 'px';
+    p.style.setProperty('--dx', dx.toFixed(1) + 'px');
+    p.style.setProperty('--dy', dy.toFixed(1) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDelay = (Math.random() * 60) + 'ms';
+    burstLayer.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+  const ring = document.createElement('div');
+  ring.className = 'ring-pulse' + (opts.bad ? ' bad' : '');
+  ring.style.left = x + 'px'; ring.style.top = y + 'px';
+  burstLayer.appendChild(ring);
+  setTimeout(() => ring.remove(), 700);
+}
+function restartAnim(el){
+  if(!el) return;
+  el.classList.remove('q-anim'); void el.offsetWidth; el.classList.add('q-anim');
+}
+function bumpScore(){
+  const el = $('#scoreLive');
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+
+let active = [];
+let idx = 0, score = 0, answered = false, autoTimer = null;
+
+function syncSoundBtn(){
+  const btn = $('#soundBtn');
+  btn.textContent = soundOn ? '🔊' : '🔇';
+  btn.classList.toggle('off', !soundOn);
+  btn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
+}
+$('#soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('vl11_sound', soundOn ? 'on' : 'off'); } catch(e){}
+  syncSoundBtn();
+  if(soundOn){ ensureAudio(); beep(660, 0, .08, 'sine', .06); }
+});
+syncSoundBtn();
+
+function startQuiz(){
+  clearTimeout(autoTimer);
+  active = prepareQuiz();
+  idx = 0; score = 0; answered = false;
+  $('#intro').classList.add('hidden');
+  $('#result').classList.add('hidden');
+  $('#quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = active[idx];
+  answered = false;
+  clearTimeout(autoTimer);
+
+  $('#qCounter').textContent = 'Câu ' + (idx + 1) + ' / ' + active.length;
+  $('#scoreLive').textContent = 'Điểm: ' + score;
+  $('#progressFill').style.width = (idx / active.length * 100) + '%';
+
+  const badge = $('#qTypeBadge');
+  if(q.type === 'tf'){
+    badge.textContent = 'Đúng / Sai';
+    badge.className = 'q-type-badge tf';
+  } else {
+    badge.textContent = 'Trắc nghiệm';
+    badge.className = 'q-type-badge mc';
+  }
+
+  const qt = $('#questionText');
+  const ctxText = q.context ? '<div class="q-context">' + q.context + '</div>' : '';
+  qt.innerHTML = ctxText + q.q;
+  qt.classList.toggle('long', q.q.length > 150 && !q.img);
+  restartAnim(qt);
+
+  const imgBox = $('#qImage');
+  if(q.img){
+    imgBox.innerHTML = q.img;
+    imgBox.classList.remove('hidden');
+    restartAnim(imgBox);
+  } else {
+    imgBox.innerHTML = '';
+    imgBox.classList.add('hidden');
+  }
+
+  const fb = $('#feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  fb.removeAttribute('style');
+  $('#nextBtn').classList.add('hidden');
+
+  const box = $('#options');
+  box.innerHTML = '';
+  void box.offsetWidth;
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option opt-anim';
+    btn.style.setProperty('--d', (i * 45) + 'ms');
+    btn.innerHTML = '<span class="badge">' + LETTERS[i] + '</span><span>' + opt + '</span>';
+    btn.addEventListener('click', () => choose(i, btn));
+    box.appendChild(btn);
+  });
+  void box.offsetWidth;
+}
+
+function choose(i, btn){
+  if(answered) return;
+  answered = true;
+  const q = active[idx];
+  const opts = [...document.querySelectorAll('#options .option')];
+  opts.forEach(o => o.classList.add('disabled'));
+
+  const fb = $('#feedback');
+  const nextBtn = $('#nextBtn');
+  const isLast = idx === active.length - 1;
+  nextBtn.textContent = isLast ? 'Xem kết quả →' : 'Câu tiếp theo →';
+
+  const rect = btn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  if(i === q.answer){
+    score++;
+    btn.classList.add('correct');
+    bumpScore();
+    burstAt(cx, cy, {count: 16});
+    playCorrect();
+    $('#scoreLive').textContent = 'Điểm: ' + score;
+    fb.className = 'feedback ok show';
+    fb.innerHTML = '<div class="fb-title">✨ Chính xác!</div><div class="fb-body">' + pick(praise) + ' Bạn đang làm rất tốt.</div>';
+    autoTimer = setTimeout(nextQuestion, 1100);
+  } else {
+    btn.classList.add('wrong');
+    opts[q.answer].classList.add('correct');
+    burstAt(cx, cy, {count: 0, bad: true});
+    playWrong();
+    const correctText = q.type === 'tf'
+      ? q.options[q.answer]
+      : LETTERS[q.answer] + '. ' + q.options[q.answer];
+    fb.className = 'feedback no show';
+    fb.innerHTML =
+      '<div class="fb-title">💛 Chưa đúng rồi.</div>' +
+      '<div class="fb-body">' + pick(consoleMsg) + '</div>' +
+      '<div class="fb-ans">Đáp án đúng: <strong>' + correctText + '</strong></div>' +
+      '<div class="fb-hint">Sẽ tự chuyển sau 3 giây, hoặc bấm nút bên dưới để đi tiếp ngay.</div>';
+    autoTimer = setTimeout(nextQuestion, 3000);
+  }
+  nextBtn.classList.remove('hidden');
+}
+
+function nextQuestion(){
+  clearTimeout(autoTimer);
+  idx++;
+  if(idx >= active.length) showResult();
+  else renderQuestion();
+}
+
+const resultData = [
+  { min: 90, title: "🏆 Xuất sắc!",   msg: "Bạn đã làm chủ gần như toàn bộ kiến thức Vật lí 11 HKI. Hãy tự hào về sự chăm chỉ của mình!" },
+  { min: 75, title: "🌟 Rất tốt!",     msg: "Kiến thức của bạn rất vững vàng. Chỉ cần ôn lại vài câu là hoàn hảo!" },
+  { min: 50, title: "💪 Khá tốt!",     msg: "Bạn đã nắm được phần lớn nội dung. Ôn lại những câu sai và thử lại nhé!" },
+  { min: 0,  title: "🌱 Đừng nản nhé!", msg: "Học là một hành trình. Mỗi lần làm lại bạn sẽ tiến bộ hơn. Cố lên!" }
+];
+
+function animateResult(score, total){
+  const pct = Math.round(score / total * 100);
+  const ring = $('#scoreRing');
+  const numEl = ring.querySelector('.num');
+  if(reduceMotion){ ring.style.setProperty('--pct', pct); numEl.textContent = pct + '%'; return pct; }
+  const start = performance.now(), dur = 900;
+  function step(now){
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const cur = Math.round(pct * eased);
+    ring.style.setProperty('--pct', cur);
+    numEl.textContent = cur + '%';
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  return pct;
+}
+function celebrate(){
+  if(reduceMotion) return;
+  const w = window.innerWidth;
+  [w*0.2, w*0.5, w*0.8].forEach((x, k) => {
+    setTimeout(() => burstAt(x, 120 + Math.random()*80, {count: 22}), k * 180);
+  });
+}
+function showResult(){
+  $('#quiz').classList.add('hidden');
+  $('#result').classList.remove('hidden');
+  const total = active.length;
+  const pct = animateResult(score, total);
+  const data = resultData.find(d => pct >= d.min);
+  $('#resultTitle').textContent = data.title;
+  $('#resultMsg').textContent = data.msg;
+  $('#resultScore').textContent = score + '/' + total;
+  if(pct >= 75){ playWin(); celebrate(); } else { playEncourage(); }
+}
+
+$('#startBtn').addEventListener('click', () => { ensureAudio(); playStart(); startQuiz(); });
+$('#retryBtn').addEventListener('click', () => { ensureAudio(); playStart(); startQuiz(); });
+$('#resetBtn').addEventListener('click', () => { clearTimeout(autoTimer); ensureAudio(); playTick(); startQuiz(); });
+$('#nextBtn').addEventListener('click', () => { clearTimeout(autoTimer); playTick(); nextQuestion(); });
+
+$('#intro').classList.remove('hidden');
+</script>
+</body>
+</html>
