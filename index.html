@@ -179,7 +179,7 @@ body{
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   overflow-x: auto;
 }
-.q-image svg{max-width: 100%; max-height: 300px; height: auto; width: auto; display: block;}
+.q-image svg{max-width: 100%; max-height: 280px; height: auto; width: auto; display: block;}
 .q-image.hidden{display:none}
 
 .options{display:grid;gap:10px;margin-top:18px}
@@ -353,7 +353,7 @@ body{
     </div>
     <div class="header-right">
       <button class="sound-btn" id="soundBtn" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
-      <div class="creator-pill">Người tạo: <strong>NgTien Phat</strong></div>
+      <div class="creator-pill">Developer: <strong>Tphat JQK</strong></div>
     </div>
   </header>
 
@@ -368,7 +368,7 @@ body{
     </div>
     <div class="content intro-content">
       <h2>Chào mừng đến phòng ôn tập Vật lí 11</h2>
-      <p>Đã cập nhật đầy đủ <strong>120 câu</strong> gồm toàn bộ Phần I (trắc nghiệm 4 đáp án) và Phần II (Đúng/Sai) của <strong>Đề 01, 02, 03, 04, 05, 06</strong>. Mỗi lần làm, câu hỏi và phương án được xáo trộn ngẫu nhiên.</p>
+      <p>Đã cập nhật đầy đủ <strong>120 câu</strong> gồm toàn bộ Phần I (trắc nghiệm 4 đáp án) và Phần II (Đúng/Sai) của <strong>Đề 01, 02, 03, 04, 05, 06</strong>, kèm <strong>hình vẽ / đồ thị / thang sóng / bảng số liệu SVG</strong> cho mọi bài cần nhìn hình.</p>
       <div class="feature-grid">
         <div class="feature-card">
           <div class="feature-icon">📐</div>
@@ -380,7 +380,7 @@ body{
         </div>
         <div class="feature-card">
           <div class="feature-icon">🖼️</div>
-          <div class="feature-text">Đồ thị & hình vẽ<small>Vẽ lại đầy đủ bằng SVG</small></div>
+          <div class="feature-text">Hình minh hoạ phong phú<small>Đồ thị · sóng · Y-âng · EM</small></div>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔊</div>
@@ -434,7 +434,7 @@ body{
     </div>
   </section>
 
-  <footer class="footer">© <strong>NgTien Phat</strong> · Ôn Tập Kiến Thức · Vật lí 11 HKI</footer>
+  <footer class="footer">© <strong>Tphat JQK</strong> · Ôn Tập Kiến Thức · Vật lí 11 HKI</footer>
 </div>
 
 <script>
@@ -559,7 +559,6 @@ const SVG_DE1_C1 = `
 
 const SVG_DE2_C1 = `
 <svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
-  <!-- Lưới ô vuông -->
   <g stroke="rgba(255,255,255,.15)" stroke-width="1">
     <line x1="50" y1="30" x2="450" y2="30"/>
     <line x1="50" y1="60" x2="450" y2="60"/>
@@ -576,9 +575,8 @@ const SVG_DE2_C1 = `
     <line x1="400" y1="30" x2="400" y2="150"/>
     <line x1="450" y1="30" x2="450" y2="150"/>
   </g>
-  <!-- Trục giữa đậm -->
   <line x1="40" y1="90" x2="460" y2="90" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
-  <!-- Sóng: 1 chu kì = 4 ô = 200px? 4 ô = 4*25=100px nếu 1 ô 25px; ở đây khoảng cách ô = 50px là 1ms? Chờ: 4 ô = 4ms -> vẽ 1 chu kì ứng với 4 ô (200px) -->
+  <!-- 4 ô = 1 chu kì: từ x=50 đến x=250 (4 khoảng 50px) -->
   <path d="M 50 90 Q 75 30, 100 30 T 150 90 T 200 150 T 250 150 T 300 90 T 350 30 T 400 30 T 450 90"
         fill="none" stroke="#5ac8fa" stroke-width="3"/>
   <text x="250" y="176" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Màn hình dao động kí · Mỗi ô ngang = 1 ms · 1 chu kì = 4 ô (4 ms)</text>
@@ -594,7 +592,6 @@ const SVG_DE3_C4 = `
   <text x="34" y="150" fill="#fff" font-size="11">−4</text>
   <text x="28" y="105" fill="#fff" font-size="11">0</text>
   <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
-  <!-- Chu kì T = 2s: từ 0s (đỉnh +4) -> 0.5s (0) -> 1s (-4) -> 1.5s (0) -> 2s (+4) -->
   <path d="M 50 55 C 90 55, 115 145, 150 145 C 185 145, 210 55, 250 55 C 290 55, 315 145, 350 145 C 385 145, 410 55, 450 55"
         fill="none" stroke="#5ac8fa" stroke-width="3"/>
   <text x="50" y="185" fill="#fff" font-size="11">0</text>
@@ -614,7 +611,6 @@ const SVG_DE4_C3 = `
   <text x="34" y="150" fill="#fff" font-size="11">−A</text>
   <text x="28" y="105" fill="#fff" font-size="11">0</text>
   <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
-  <!-- T = 2s -->
   <path d="M 50 100 C 75 30, 125 30, 150 100 C 175 170, 225 170, 250 100 C 275 30, 325 30, 350 100 C 375 170, 425 170, 450 100"
         fill="none" stroke="#5ac8fa" stroke-width="3"/>
   <text x="50" y="185" fill="#fff" font-size="11">0</text>
@@ -634,7 +630,6 @@ const SVG_DE5_C4 = `
   <text x="34" y="150" fill="#fff" font-size="11">−4</text>
   <text x="28" y="105" fill="#fff" font-size="11">0</text>
   <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
-  <!-- T = 3s: đỉnh tại 0s, 3s; tại t=0.5s (x=1/6 T) -> x = 4cos(2π/6) = 2cm -->
   <path d="M 50 55 C 95 55, 125 145, 175 145 C 225 145, 255 55, 300 55 C 345 55, 375 145, 425 145 L 450 110"
         fill="none" stroke="#5ac8fa" stroke-width="3"/>
   <circle cx="83" cy="100" r="5" fill="#ffd60a"/>
@@ -655,7 +650,6 @@ const SVG_DE6_C3 = `
   <text x="34" y="150" fill="#fff" font-size="11">−6</text>
   <text x="28" y="105" fill="#fff" font-size="11">0</text>
   <text x="38" y="26" fill="#fff" font-size="11">x(cm)</text>
-  <!-- T = 0.8s => f = 1.25 Hz. 2 chu kì = 1.6s -->
   <path d="M 50 55 C 80 55, 105 145, 135 145 C 165 145, 190 55, 220 55 C 250 55, 275 145, 305 145 C 335 145, 360 55, 390 55 C 420 55, 435 100, 450 130"
         fill="none" stroke="#5ac8fa" stroke-width="3"/>
   <text x="50" y="185" fill="#fff" font-size="11">0</text>
@@ -664,6 +658,231 @@ const SVG_DE6_C3 = `
   <text x="305" y="185" fill="#fff" font-size="11">1,2</text>
   <text x="390" y="185" fill="#fff" font-size="11">1,6</text>
   <text x="445" y="185" fill="#fff" font-size="11">t(s)</text>
+</svg>`;
+
+/* Minh hoạ thêm các dạng bài khác */
+const SVG_SONG_NGANG = `
+<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+  <line x1="30" y1="75" x2="450" y2="75" stroke="rgba(255,255,255,.4)" stroke-dasharray="5,4"/>
+  <path d="M 40 75 Q 80 15, 130 75 T 220 75 T 310 75 T 400 75 T 450 75" fill="none" stroke="#5ac8fa" stroke-width="3"/>
+  <line x1="180" y1="42" x2="240" y2="42" stroke="#3ecf8e" stroke-width="2" marker-end="url(#arG)"/>
+  <defs><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3ecf8e"/></marker></defs>
+  <text x="210" y="32" text-anchor="middle" fill="#3ecf8e" font-size="11" font-weight="700">Phương truyền sóng</text>
+  <line x1="95" y1="75" x2="95" y2="22" stroke="#ffd60a" stroke-width="2" marker-end="url(#arY)"/>
+  <defs><marker id="arY" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 10L5 0L10 10Z" fill="#ffd60a"/></marker></defs>
+  <text x="95" y="14" text-anchor="middle" fill="#ffd60a" font-size="10">Dao động vuông góc</text>
+  <text x="240" y="135" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Sóng ngang: dao động ⟂ phương truyền</text>
+</svg>`;
+
+const SVG_SONG_DOC = `
+<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="75" x2="440" y2="75" stroke="rgba(255,255,255,.25)" stroke-dasharray="4,4"/>
+  <!-- vùng nén (dày) và vùng dãn (thưa) -->
+  <g fill="#5ac8fa">
+    <rect x="60" y="40" width="16" height="70" rx="8" fill="rgba(90,200,250,.35)" stroke="#5ac8fa"/>
+    <rect x="82" y="40" width="16" height="70" rx="8" fill="rgba(90,200,250,.55)" stroke="#5ac8fa"/>
+    <rect x="104" y="40" width="16" height="70" rx="8" fill="rgba(90,200,250,.75)" stroke="#5ac8fa"/>
+    <rect x="126" y="40" width="16" height="70" rx="8" fill="rgba(90,200,250,.55)" stroke="#5ac8fa"/>
+    <rect x="148" y="40" width="16" height="70" rx="8" fill="rgba(90,200,250,.35)" stroke="#5ac8fa"/>
+  </g>
+  <g fill="#bf5af2">
+    <rect x="190" y="40" width="16" height="70" rx="8" fill="rgba(191,90,242,.35)" stroke="#bf5af2"/>
+    <rect x="212" y="40" width="16" height="70" rx="8" fill="rgba(191,90,242,.55)" stroke="#bf5af2"/>
+    <rect x="234" y="40" width="16" height="70" rx="8" fill="rgba(191,90,242,.75)" stroke="#bf5af2"/>
+    <rect x="256" y="40" width="16" height="70" rx="8" fill="rgba(191,90,242,.55)" stroke="#bf5af2"/>
+    <rect x="278" y="40" width="16" height="70" rx="8" fill="rgba(191,90,242,.35)" stroke="#bf5af2"/>
+  </g>
+  <line x1="150" y1="122" x2="210" y2="122" stroke="#ffd60a" stroke-width="1.5" marker-start="url(#arW)" marker-end="url(#arW)"/>
+  <defs><marker id="arW" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffd60a"/></marker></defs>
+  <text x="180" y="138" text-anchor="middle" fill="#ffd60a" font-size="10">λ (vùng nén liên tiếp)</text>
+  <line x1="330" y1="75" x2="430" y2="75" stroke="#3ecf8e" stroke-width="2" marker-end="url(#arG2)"/>
+  <defs><marker id="arG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3ecf8e"/></marker></defs>
+  <text x="380" y="65" text-anchor="middle" fill="#3ecf8e" font-size="10">Phương truyền</text>
+  <text x="240" y="18" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Sóng dọc: vùng nén (xanh) & vùng dãn (tím) xen kẽ</text>
+</svg>`;
+
+const SVG_SONG_DUNG = `
+<svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="30" x2="50" y2="130" stroke="#fff" stroke-width="3"/>
+  <line x1="450" y1="30" x2="450" y2="130" stroke="#fff" stroke-width="3"/>
+  <line x1="50" y1="80" x2="450" y2="80" stroke="rgba(255,255,255,.35)" stroke-dasharray="4,4"/>
+  <!-- 3 bó sóng -->
+  <path d="M 50 80 C 85 25, 150 25, 183 80 C 217 135, 283 135, 317 80 C 350 25, 415 25, 450 80"
+        fill="none" stroke="#5ac8fa" stroke-width="2.5"/>
+  <path d="M 50 80 C 85 135, 150 135, 183 80 C 217 25, 283 25, 317 80 C 350 135, 415 135, 450 80"
+        fill="none" stroke="#5ac8fa" stroke-width="2.5" stroke-dasharray="6,4" opacity=".7"/>
+  <!-- Nút -->
+  <g fill="#ff453a">
+    <circle cx="50" cy="80" r="5"/>
+    <circle cx="183" cy="80" r="5"/>
+    <circle cx="317" cy="80" r="5"/>
+    <circle cx="450" cy="80" r="5"/>
+  </g>
+  <text x="50" y="148" text-anchor="middle" fill="#ff6b6b" font-size="10">Nút</text>
+  <text x="183" y="148" text-anchor="middle" fill="#ff6b6b" font-size="10">Nút</text>
+  <text x="317" y="148" text-anchor="middle" fill="#ff6b6b" font-size="10">Nút</text>
+  <text x="450" y="148" text-anchor="middle" fill="#ff6b6b" font-size="10">Nút</text>
+  <!-- Bụng -->
+  <g fill="#ffd60a">
+    <circle cx="116" cy="40" r="4"/>
+    <circle cx="250" cy="120" r="4"/>
+    <circle cx="384" cy="40" r="4"/>
+  </g>
+  <text x="116" y="28" text-anchor="middle" fill="#ffd60a" font-size="10">Bụng</text>
+  <text x="250" y="138" text-anchor="middle" fill="#ffd60a" font-size="10">Bụng</text>
+  <text x="384" y="28" text-anchor="middle" fill="#ffd60a" font-size="10">Bụng</text>
+  <text x="250" y="16" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Sóng dừng trên dây hai đầu cố định</text>
+</svg>`;
+
+const SVG_GIAO_THOA = `
+<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="140" cy="55" r="8" fill="#ff9f0a"/>
+  <circle cx="360" cy="55" r="8" fill="#ff9f0a"/>
+  <text x="140" y="40" text-anchor="middle" fill="#ffb340" font-size="11" font-weight="700">S₁</text>
+  <text x="360" y="40" text-anchor="middle" fill="#ffb340" font-size="11" font-weight="700">S₂</text>
+  <g fill="none" stroke="rgba(90,200,250,.45)" stroke-width="1.5">
+    <circle cx="140" cy="55" r="45"/>
+    <circle cx="140" cy="55" r="90"/>
+    <circle cx="140" cy="55" r="135"/>
+    <circle cx="360" cy="55" r="45"/>
+    <circle cx="360" cy="55" r="90"/>
+    <circle cx="360" cy="55" r="135"/>
+  </g>
+  <!-- Điểm cực đại / cực tiểu -->
+  <circle cx="250" cy="95" r="5" fill="#30d158"/>
+  <text x="250" y="115" text-anchor="middle" fill="#30d158" font-size="10">Cực đại (cùng pha)</text>
+  <circle cx="250" cy="150" r="5" fill="#ff453a"/>
+  <text x="250" y="170" text-anchor="middle" fill="#ff6b6b" font-size="10">Cực tiểu (ngược pha → đứng yên)</text>
+  <line x1="140" y1="55" x2="250" y2="95" stroke="rgba(255,255,255,.35)" stroke-dasharray="3,3"/>
+  <line x1="360" y1="55" x2="250" y2="95" stroke="rgba(255,255,255,.35)" stroke-dasharray="3,3"/>
+  <text x="250" y="18" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Giao thoa hai sóng kết hợp</text>
+</svg>`;
+
+const SVG_YANG = `
+<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+  <!-- Khe -->
+  <rect x="70" y="35" width="6" height="50" fill="#8e9aaf"/>
+  <rect x="70" y="105" width="6" height="50" fill="#8e9aaf"/>
+  <text x="73" y="28" text-anchor="middle" fill="#fff" font-size="10">2 khe S₁, S₂</text>
+  <text x="73" y="170" text-anchor="middle" fill="#9dc3ff" font-size="10">a</text>
+  <!-- Màn -->
+  <rect x="410" y="25" width="6" height="140" fill="#8e9aaf"/>
+  <text x="430" y="18" text-anchor="middle" fill="#fff" font-size="10">Màn quan sát</text>
+  <!-- Vân sáng -->
+  <g stroke="#ffd60a" stroke-width="1.5" opacity=".85">
+    <line x1="410" y1="50" x2="440" y2="50"/>
+    <line x1="410" y1="80" x2="440" y2="80"/>
+    <line x1="410" y1="110" x2="440" y2="110"/>
+    <line x1="410" y1="140" x2="440" y2="140"/>
+  </g>
+  <line x1="410" y1="110" x2="380" y2="110" stroke="#30d158" stroke-width="1.5"/>
+  <text x="370" y="114" text-anchor="end" fill="#30d158" font-size="10">Vân trung tâm O</text>
+  <!-- Khoảng vân i -->
+  <line x1="425" y1="80" x2="425" y2="110" stroke="#5ac8fa" stroke-width="2"/>
+  <text x="445" y="98" fill="#5ac8fa" font-size="11" font-weight="700">i</text>
+  <!-- Tia sáng -->
+  <line x1="73" y1="55" x2="410" y2="110" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+  <line x1="73" y1="130" x2="410" y2="110" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+  <text x="240" y="185" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="11">Thí nghiệm Y-âng: i = λD / a</text>
+</svg>`;
+
+const SVG_DE1_EM = `
+<svg viewBox="0 0 500 170" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="emGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#bf5af2"/>
+      <stop offset="22%" stop-color="#0a84ff"/>
+      <stop offset="42%" stop-color="#30d158"/>
+      <stop offset="58%" stop-color="#ffd60a"/>
+      <stop offset="72%" stop-color="#ff9f0a"/>
+      <stop offset="88%" stop-color="#ff453a"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect x="30" y="58" width="440" height="28" rx="14" fill="url(#emGrad)" opacity=".85"/>
+  <text x="30" y="45" fill="#bf5af2" font-size="10" font-weight="700">Sóng vô tuyến</text>
+  <text x="110" y="45" fill="#5ac8fa" font-size="10">Vi ba</text>
+  <text x="170" y="45" fill="#ff9f0a" font-size="10">Hồng ngoại</text>
+  <text x="230" y="45" fill="#30d158" font-size="10">Khả kiến</text>
+  <text x="285" y="45" fill="#5ac8fa" font-size="10">Tử ngoại</text>
+  <text x="350" y="45" fill="#ff6b6b" font-size="10">Tia X</text>
+  <text x="420" y="45" fill="#fff" font-size="10">Gamma</text>
+  <text x="30" y="110" fill="rgba(255,255,255,.7)" font-size="11">← Bước sóng dài (tần số thấp)</text>
+  <text x="470" y="110" text-anchor="end" fill="rgba(255,255,255,.7)" font-size="11">Bước sóng ngắn (tần số cao) →</text>
+  <text x="250" y="145" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="11">Thang sóng điện từ: bước sóng giảm dần từ trái sang phải</text>
+</svg>`;
+
+const SVG_DE5_EM = `
+<svg viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="30" y="65" width="460" height="34" rx="10" fill="rgba(90,200,250,.10)" stroke="rgba(255,255,255,.2)"/>
+  <rect x="30" y="65" width="90" height="34" fill="#bf5af2" opacity=".75"/>
+  <rect x="120" y="65" width="90" height="34" fill="#ff9f0a" opacity=".8"/>
+  <rect x="210" y="65" width="70" height="34" fill="#30d158" opacity=".85"/>
+  <rect x="280" y="65" width="90" height="34" fill="#5ac8fa" opacity=".85"/>
+  <rect x="370" y="65" width="70" height="34" fill="#ff453a" opacity=".85"/>
+  <rect x="440" y="65" width="50" height="34" fill="#ffffff" opacity=".85"/>
+  <text x="75" y="87" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Vô tuyến</text>
+  <text x="165" y="87" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Hồng ngoại</text>
+  <text x="245" y="87" text-anchor="middle" fill="#05060a" font-size="9" font-weight="700">Nhìn thấy</text>
+  <text x="325" y="87" text-anchor="middle" fill="#05060a" font-size="10" font-weight="700">Tử ngoại</text>
+  <text x="405" y="87" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Tia X</text>
+  <text x="465" y="87" text-anchor="middle" fill="#05060a" font-size="9" font-weight="700">Gamma</text>
+  <!-- Trục bước sóng -->
+  <line x1="30" y1="135" x2="490" y2="135" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+  <text x="30" y="154" fill="#fff" font-size="10">10³ m</text>
+  <text x="120" y="154" text-anchor="middle" fill="#fff" font-size="10">1 mm</text>
+  <text x="210" y="154" text-anchor="middle" fill="#fff" font-size="10">0,7 μm</text>
+  <text x="280" y="154" text-anchor="middle" fill="#fff" font-size="10">0,38 μm</text>
+  <text x="370" y="154" text-anchor="middle" fill="#fff" font-size="10">10 nm</text>
+  <text x="460" y="154" text-anchor="middle" fill="#fff" font-size="10">10⁻¹² m</text>
+  <text x="260" y="28" text-anchor="middle" fill="rgba(255,255,255,.75)" font-size="11" font-weight="600">Thang sóng điện từ theo bước sóng</text>
+  <text x="260" y="176" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">Vùng khả kiến: 0,38 μm → 0,76 μm (tím đến đỏ)</text>
+</svg>`;
+
+const SVG_DE6_BANG_EM = `
+<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg">
+  <text x="260" y="22" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Tần số một số loại sóng điện từ (c = 3.10⁸ m/s)</text>
+  <rect x="30" y="36" width="460" height="170" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
+  <!-- Header -->
+  <rect x="30" y="36" width="240" height="32" rx="10" fill="rgba(10,132,255,.25)"/>
+  <rect x="270" y="36" width="220" height="32" rx="10" fill="rgba(10,132,255,.25)"/>
+  <text x="150" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Loại sóng</text>
+  <text x="380" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Tần số (Hz)</text>
+  <!-- Rows -->
+  <g font-size="11" fill="#f5f5f7">
+    <text x="150" y="88" text-anchor="middle">Sóng phát thanh FM</text>
+    <text x="380" y="88" text-anchor="middle" fill="#ffd60a">~ 100 MHz = 10⁸ Hz</text>
+    <line x1="40" y1="98" x2="480" y2="98" stroke="rgba(255,255,255,.08)"/>
+    <text x="150" y="120" text-anchor="middle">Sóng Wi-Fi</text>
+    <text x="380" y="120" text-anchor="middle" fill="#5ac8fa">2,4 GHz = 2,4.10⁹ Hz</text>
+    <line x1="40" y1="130" x2="480" y2="130" stroke="rgba(255,255,255,.08)"/>
+    <text x="150" y="152" text-anchor="middle">Tia hồng ngoại</text>
+    <text x="380" y="152" text-anchor="middle" fill="#ff9f0a">~ 3.10¹⁴ Hz</text>
+    <line x1="40" y1="162" x2="480" y2="162" stroke="rgba(255,255,255,.08)"/>
+    <text x="150" y="184" text-anchor="middle">Tia X</text>
+    <text x="380" y="184" text-anchor="middle" fill="#ff6b6b">~ 3.10¹⁸ Hz</text>
+  </g>
+</svg>`;
+
+const SVG_DE5_THUYEN = `
+<svg viewBox="0 0 480 170" xmlns="http://www.w3.org/2000/svg">
+  <!-- Mặt hồ -->
+  <rect x="0" y="90" width="480" height="80" fill="rgba(10,132,255,.12)"/>
+  <!-- Thuyền -->
+  <path d="M 70 86 L 130 86 L 115 105 L 85 105 Z" fill="#ff9f0a" stroke="#fff" stroke-width="1.5"/>
+  <text x="100" y="75" text-anchor="middle" fill="#ffb340" font-size="11" font-weight="700">Thuyền</text>
+  <!-- Sóng tròn -->
+  <g fill="none" stroke="#5ac8fa" stroke-width="2" opacity=".8">
+    <path d="M 145 95 Q 170 70, 200 95"/>
+    <path d="M 185 98 Q 225 58, 265 98"/>
+    <path d="M 235 102 Q 295 42, 355 102"/>
+  </g>
+  <!-- Bờ -->
+  <rect x="430" y="50" width="45" height="120" fill="rgba(255,255,255,.12)"/>
+  <text x="452" y="42" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Bờ</text>
+  <!-- Khoảng cách -->
+  <line x1="130" y1="140" x2="430" y2="140" stroke="#ffd60a" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="280" y="158" text-anchor="middle" fill="#ffd60a" font-size="11">15 m (sau 10 s)</text>
 </svg>`;
 
 /* ==================== DỮ LIỆU 6 ĐỀ VẬT LÍ 11 HKI (120 CÂU) ==================== */
@@ -693,6 +912,7 @@ const questions = [
              "dòng chuyển dời của vật chất từ nguồn ra xa.",
              "những biến dạng cơ lan truyền trong một môi trường đàn hồi."], answer:3 },
   { type:"mc", context:"Đề 01 · Phần I · Câu 8", q:"Sóng ngang là sóng trong đó các phần tử của môi trường dao động theo phương",
+    img: SVG_SONG_NGANG,
     options:["trùng với phương truyền sóng.","vuông góc với phương truyền sóng.","thẳng đứng.","nằm ngang."], answer:1 },
   { type:"mc", context:"Đề 01 · Phần I · Câu 9", q:"Khi sóng cơ truyền qua một môi trường, phát biểu nào sau đây đúng?",
     options:["Các phần tử môi trường chuyển động theo sóng ra xa nguồn.",
@@ -700,6 +920,7 @@ const questions = [
              "Sóng mang năng lượng đi xa mà không mang các phần tử vật chất đi cùng.",
              "Sóng không truyền năng lượng."], answer:2 },
   { type:"mc", context:"Đề 01 · Phần I · Câu 10", q:"Sóng âm truyền trong không khí là sóng dọc vì",
+    img: SVG_SONG_DOC,
     options:["các phần tử không khí dao động theo phương trùng với phương truyền sóng, tạo thành các vùng nén và dãn.",
              "các phần tử không khí dao động theo phương vuông góc với phương truyền sóng.",
              "sóng âm truyền được trong chân không.",
@@ -710,6 +931,7 @@ const questions = [
              "dao động cùng phương và cùng chu kì.",
              "dao động cùng phương, cùng tần số và có độ lệch pha không đổi theo thời gian."], answer:3 },
   { type:"mc", context:"Đề 01 · Phần I · Câu 12", q:"Trong sóng dừng, điểm luôn đứng yên (không dao động) được gọi là",
+    img: SVG_SONG_DUNG,
     options:["bụng sóng.","nút sóng.","ngọn sóng.","lõm sóng."], answer:1 },
 
   { type:"tf", context:"Đề 01 · Phần II · Câu 1 · Hình 1 mô tả hình dạng của một sợi dây đàn hồi có sóng hình sin truyền qua tại một thời điểm; đường nét đứt là vị trí cân bằng của dây.",
@@ -722,13 +944,13 @@ const questions = [
     img: SVG_DE1_C1, q:"Khi tốc độ truyền sóng không đổi, nếu tần số của nguồn tăng gấp đôi thì bước sóng giảm đi một nửa.", options:["Đúng","Sai"], answer:0 },
 
   { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
-    q:"Sóng điện từ là điện từ trường lan truyền trong không gian.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Sóng điện từ là điện từ trường lan truyền trong không gian.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
-    q:"Trong thang sóng điện từ, tia gamma có bước sóng lớn nhất.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE1_EM, q:"Trong thang sóng điện từ, tia gamma có bước sóng lớn nhất.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
-    q:"Theo thứ tự bước sóng giảm dần, các sóng điện từ được sắp xếp: sóng vô tuyến, vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Theo thứ tự bước sóng giảm dần, các sóng điện từ được sắp xếp: sóng vô tuyến, vi ba, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 01 · Phần II · Câu 2 · Sóng điện từ có mặt trong nhiều lĩnh vực của đời sống.",
-    q:"Thợ hàn phải đeo mặt nạ vì hồ quang điện phát ra tia tử ngoại mạnh, có hại cho mắt.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Thợ hàn phải đeo mặt nạ vì hồ quang điện phát ra tia tử ngoại mạnh, có hại cho mắt.", options:["Đúng","Sai"], answer:0 },
 
   /* ================= ĐỀ 02 ================= */
   { type:"mc", context:"Đề 02 · Phần I · Câu 1", q:"Đồ thị li độ – thời gian (x – t) của một vật dao động điều hoà có dạng",
@@ -750,11 +972,13 @@ const questions = [
              "Tại vị trí biên, vận tốc bằng 0 và gia tốc có độ lớn cực đại.",
              "Tại vị trí biên, vận tốc và gia tốc đều bằng 0."], answer:2 },
   { type:"mc", context:"Đề 02 · Phần I · Câu 7", q:"Bước sóng λ của sóng cơ là",
+    img: SVG_SONG_NGANG,
     options:["khoảng thời gian để hai ngọn sóng liên tiếp chạy qua một điểm.",
              "khoảng cách giữa hai ngọn sóng liên tiếp.",
              "tốc độ lan truyền biến dạng trong môi trường.",
              "số ngọn sóng đi qua một điểm trong một đơn vị thời gian."], answer:1 },
   { type:"mc", context:"Đề 02 · Phần I · Câu 8", q:"Sóng dọc là sóng trong đó các phần tử của môi trường dao động theo phương",
+    img: SVG_SONG_DOC,
     options:["vuông góc với phương truyền sóng.","thẳng đứng.","hợp với phương truyền sóng một góc 45°.","trùng với phương truyền sóng."], answer:3 },
   { type:"mc", context:"Đề 02 · Phần I · Câu 9", q:"Quá trình truyền sóng cơ là quá trình truyền",
     options:["năng lượng.","các phần tử vật chất của môi trường.","khối lượng của nguồn sóng.","điện tích của nguồn sóng."], answer:0 },
@@ -764,11 +988,13 @@ const questions = [
              "đứng yên vì sóng không truyền năng lượng cho nó.",
              "chuyển động theo đường tròn quanh nguồn sóng."], answer:1 },
   { type:"mc", context:"Đề 02 · Phần I · Câu 11", q:"Trong hiện tượng giao thoa của hai sóng kết hợp, tại điểm mà hai sóng luôn ngược pha thì",
+    img: SVG_GIAO_THOA,
     options:["phần tử môi trường dao động mạnh nhất.",
              "phần tử môi trường dao động với biên độ bằng biên độ của mỗi sóng.",
              "phần tử môi trường đứng yên.",
              "phần tử môi trường dao động cùng pha với nguồn."], answer:2 },
   { type:"mc", context:"Đề 02 · Phần I · Câu 12", q:"Khoảng cách giữa hai nút sóng liên tiếp trong sóng dừng bằng",
+    img: SVG_SONG_DUNG,
     options:["λ.","2λ.","λ/4.","λ/2."], answer:3 },
 
   { type:"tf", context:"Đề 02 · Phần II · Câu 1 · Hình 1 là hình ảnh dao động của một phần tử không khí có sóng âm truyền qua, quan sát trên màn hình dao động kí. Mỗi ô theo phương ngang ứng với 1 ms.",
@@ -781,13 +1007,13 @@ const questions = [
     img: SVG_DE2_C1, q:"Nếu sóng truyền trong không khí với tốc độ 340 m/s thì bước sóng của sóng này là 1,36 m.", options:["Đúng","Sai"], answer:0 },
 
   { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
-    q:"Ánh sáng nhìn thấy là sóng điện từ có bước sóng trong chân không từ 0,38 μm đến 0,76 μm.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Ánh sáng nhìn thấy là sóng điện từ có bước sóng trong chân không từ 0,38 μm đến 0,76 μm.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
-    q:"Tia X có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE1_EM, q:"Tia X có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
-    q:"Trong chân không, sóng điện từ truyền với tốc độ bằng tốc độ ánh sáng, c = 3.10⁸ m/s.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Trong chân không, sóng điện từ truyền với tốc độ bằng tốc độ ánh sáng, c = 3.10⁸ m/s.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 02 · Phần II · Câu 2 · Sóng điện từ là một dải rộng các bức xạ có nhiều ứng dụng.",
-    q:"Ánh sáng đỏ có tần số lớn hơn ánh sáng tím vì ánh sáng đỏ có bước sóng lớn hơn.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE1_EM, q:"Ánh sáng đỏ có tần số lớn hơn ánh sáng tím vì ánh sáng đỏ có bước sóng lớn hơn.", options:["Đúng","Sai"], answer:1 },
 
   /* ================= ĐỀ 03 ================= */
   { type:"mc", context:"Đề 03 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng A được gọi là",
@@ -804,35 +1030,40 @@ const questions = [
   { type:"mc", context:"Đề 03 · Phần I · Câu 6", q:"Trong dao động điều hoà, đại lượng nào sau đây không thay đổi theo thời gian?",
     options:["Li độ.","Vận tốc.","Biên độ.","Gia tốc."], answer:2 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 7", q:"Biểu thức liên hệ giữa tốc độ truyền sóng v, bước sóng λ và chu kì T của sóng là",
+    img: SVG_SONG_NGANG,
     options:["v = λT.","v = T/λ.","v = λ²/T.","v = λ/T."], answer:3 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 8", q:"Sóng ngang truyền được trong môi trường nào sau đây?",
+    img: SVG_SONG_NGANG,
     options:["Chất rắn và trên bề mặt chất lỏng.","Chất khí.","Bên trong chất lỏng.","Chân không."], answer:0 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 9", q:"Khi sóng cơ truyền đi trong một môi trường, sóng mang theo",
     options:["các phần tử vật chất của môi trường.","năng lượng của nguồn dao động.","cả phần tử vật chất lẫn năng lượng.","tần số của môi trường."], answer:1 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 10", q:"Sóng nào sau đây là sóng dọc?",
+    img: SVG_SONG_DOC,
     options:["Sóng truyền trên sợi dây đàn hồi căng ngang.","Sóng trên mặt nước.","Sóng điện từ.","Sóng âm truyền trong không khí."], answer:3 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 11", q:"Trong hiện tượng giao thoa của hai sóng kết hợp, tại điểm mà hai sóng luôn cùng pha thì phần tử môi trường dao động",
+    img: SVG_GIAO_THOA,
     options:["đứng yên.","với biên độ bằng biên độ của mỗi sóng.","với biên độ cực đại.","với biên độ nhỏ hơn biên độ của mỗi sóng."], answer:2 },
   { type:"mc", context:"Đề 03 · Phần I · Câu 12", q:"Điều kiện để có sóng dừng trên sợi dây đàn hồi có hai đầu cố định là chiều dài dây bằng",
+    img: SVG_SONG_DUNG,
     options:["một số nguyên lần nửa bước sóng.","một số nguyên lần bước sóng.","một số lẻ lần nửa bước sóng.","một số lẻ lần một phần tư bước sóng."], answer:0 },
 
   { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
-    q:"Tốc độ truyền sóng phụ thuộc vào tần số dao động của nguồn.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE5_THUYEN, q:"Tốc độ truyền sóng phụ thuộc vào tần số dao động của nguồn.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
-    q:"Các phần tử môi trường khi có sóng truyền qua dao động quanh vị trí cân bằng của chúng.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Các phần tử môi trường khi có sóng truyền qua dao động quanh vị trí cân bằng của chúng.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
-    q:"Bước sóng bằng quãng đường mà sóng truyền được trong một chu kì.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Bước sóng bằng quãng đường mà sóng truyền được trong một chu kì.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ hình sin truyền trên mặt nước.",
-    q:"Sóng truyền trên mặt nước với tốc độ 0,5 m/s và tần số 2 Hz thì bước sóng của sóng là 0,25 m.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Sóng truyền trên mặt nước với tốc độ 0,5 m/s và tần số 2 Hz thì bước sóng của sóng là 0,25 m.", options:["Đúng","Sai"], answer:0 },
 
   { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Ánh sáng nhìn thấy là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Ánh sáng nhìn thấy là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Sóng điện từ không truyền được trong chân không.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE1_EM, q:"Sóng điện từ không truyền được trong chân không.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Trong chân không, sóng điện từ có bước sóng càng ngắn thì tần số càng lớn.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Trong chân không, sóng điện từ có bước sóng càng ngắn thì tần số càng lớn.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 03 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Tia hồng ngoại được dùng trong bộ điều khiển từ xa của tivi.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Tia hồng ngoại được dùng trong bộ điều khiển từ xa của tivi.", options:["Đúng","Sai"], answer:0 },
 
   /* ================= ĐỀ 04 ================= */
   { type:"mc", context:"Đề 04 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ), đại lượng φ được gọi là",
@@ -849,11 +1080,13 @@ const questions = [
   { type:"mc", context:"Đề 04 · Phần I · Câu 6", q:"Trong dao động điều hoà, gia tốc sớm pha so với vận tốc một góc",
     options:["0.","π.","2π.","π/2."], answer:3 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 7", q:"Chu kì của sóng là",
+    img: SVG_SONG_NGANG,
     options:["thời gian sóng truyền đi được 1 m.",
              "khoảng thời gian để hai ngọn sóng liên tiếp chạy qua một điểm.",
              "số ngọn sóng đi qua một điểm trong 1 s.",
              "khoảng cách giữa hai ngọn sóng liên tiếp."], answer:1 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 8", q:"Sóng dọc truyền được trong môi trường nào sau đây?",
+    img: SVG_SONG_DOC,
     options:["Chỉ trong chất rắn.","Chỉ trong chất khí.","Trong chất rắn, chất lỏng và chất khí.","Trong chân không."], answer:2 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 9", q:"Khi sóng cơ truyền đi, năng lượng của sóng được truyền từ phần tử này sang phần tử khác nhờ",
     options:["tương tác giữa các phần tử của môi trường.",
@@ -861,32 +1094,35 @@ const questions = [
              "sự thay đổi khối lượng của môi trường.",
              "sự thay đổi tần số của nguồn sóng."], answer:0 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 10", q:"Một sóng cơ lan truyền trên sợi dây đàn hồi căng ngang, theo phương ngang. Các phần tử của dây dao động theo phương",
+    img: SVG_SONG_NGANG,
     options:["ngang, trùng với phương truyền sóng.","thẳng đứng, vuông góc với phương truyền sóng.","hợp với phương truyền sóng một góc 45°.","mọi phương trong không gian."], answer:1 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 11", q:"Giao thoa sóng là",
+    img: SVG_GIAO_THOA,
     options:["sự lan truyền của hai sóng trong cùng một môi trường.",
              "sự phản xạ của sóng khi gặp vật cản.",
              "sự tổng hợp của hai sóng bất kì trong không gian.",
              "sự tổng hợp của hai sóng kết hợp trong không gian, trong đó có những chỗ biên độ dao động được tăng cường hoặc bị giảm bớt."], answer:3 },
   { type:"mc", context:"Đề 04 · Phần I · Câu 12", q:"Trong hiện tượng sóng dừng, bụng sóng là những điểm",
+    img: SVG_SONG_DUNG,
     options:["luôn đứng yên.","dao động với biên độ cực đại.","dao động ngược pha với nguồn.","có biên độ dao động bằng 0."], answer:1 },
 
   { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
-    q:"Sóng cơ là những biến dạng cơ lan truyền trong môi trường đàn hồi.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_SONG_DOC, q:"Sóng cơ là những biến dạng cơ lan truyền trong môi trường đàn hồi.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
-    q:"Tần số của sóng thay đổi khi sóng truyền từ môi trường này sang môi trường khác.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_SONG_DOC, q:"Tần số của sóng thay đổi khi sóng truyền từ môi trường này sang môi trường khác.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
-    q:"Bước sóng là khoảng cách giữa hai ngọn sóng liên tiếp.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_SONG_DOC, q:"Bước sóng là khoảng cách giữa hai ngọn sóng liên tiếp.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 1 · Một nguồn dao động tạo ra sóng cơ lan truyền trong môi trường đàn hồi.",
-    q:"Nếu tốc độ truyền sóng không đổi và chu kì sóng tăng gấp đôi thì bước sóng giảm đi một nửa.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_SONG_DOC, q:"Nếu tốc độ truyền sóng không đổi và chu kì sóng tăng gấp đôi thì bước sóng giảm đi một nửa.", options:["Đúng","Sai"], answer:1 },
 
   { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Sóng vô tuyến, ánh sáng nhìn thấy và tia X đều là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Sóng vô tuyến, ánh sáng nhìn thấy và tia X đều là sóng điện từ.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Tia hồng ngoại có bước sóng ngắn hơn bước sóng của ánh sáng tím.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE1_EM, q:"Tia hồng ngoại có bước sóng ngắn hơn bước sóng của ánh sáng tím.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Ánh sáng nhìn thấy là một phần của thang sóng điện từ.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Ánh sáng nhìn thấy là một phần của thang sóng điện từ.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 04 · Phần II · Câu 2 · Xét các phát biểu về sóng điện từ:",
-    q:"Tia X có bước sóng rất ngắn nên được dùng trong y học để chụp chẩn đoán hình ảnh.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE1_EM, q:"Tia X có bước sóng rất ngắn nên được dùng trong y học để chụp chẩn đoán hình ảnh.", options:["Đúng","Sai"], answer:0 },
 
   /* ================= ĐỀ 05 ================= */
   { type:"mc", context:"Đề 05 · Phần I · Câu 1", q:"Pha của dao động điều hoà tại thời điểm t cho biết",
@@ -908,6 +1144,7 @@ const questions = [
   { type:"mc", context:"Đề 05 · Phần I · Câu 7", q:"Tốc độ truyền sóng cơ trong một môi trường phụ thuộc vào",
     options:["tần số của nguồn sóng.","biên độ của sóng.","năng lượng của sóng.","bản chất của môi trường truyền sóng."], answer:3 },
   { type:"mc", context:"Đề 05 · Phần I · Câu 8", q:"Để phân loại sóng ngang và sóng dọc, người ta dựa vào",
+    img: SVG_SONG_NGANG,
     options:["tốc độ truyền sóng và bước sóng.","phương truyền sóng và tần số sóng.","phương dao động và phương truyền sóng.","phương dao động và tốc độ truyền sóng."], answer:2 },
   { type:"mc", context:"Đề 05 · Phần I · Câu 9", q:"Khi gõ vào một đầu của thanh thép dài, đầu kia của thanh cũng rung động. Hiện tượng này chứng tỏ",
     options:["sóng truyền đi mang theo vật chất của thanh.",
@@ -915,32 +1152,35 @@ const questions = [
              "dao động chỉ tồn tại tại nguồn phát.",
              "âm thanh không phải là sóng cơ."], answer:1 },
   { type:"mc", context:"Đề 05 · Phần I · Câu 10", q:"Phát biểu nào sau đây về sóng ngang và sóng dọc là đúng?",
+    img: SVG_SONG_DOC,
     options:["Sóng dọc truyền được trong chất khí, còn sóng ngang thì không.",
              "Sóng ngang có các phần tử dao động theo phương trùng với phương truyền sóng.",
              "Sóng dọc chỉ truyền được trên bề mặt chất lỏng.",
              "Sóng ngang và sóng dọc đều truyền được trong chân không."], answer:0 },
   { type:"mc", context:"Đề 05 · Phần I · Câu 11", q:"Trong thí nghiệm Y-âng về giao thoa ánh sáng, khoảng vân là khoảng cách giữa",
+    img: SVG_YANG,
     options:["hai khe S₁ và S₂.","vân sáng trung tâm và vân tối thứ nhất.","hai vân sáng bậc k và bậc (k + 2).","hai vân sáng liên tiếp."], answer:3 },
   { type:"mc", context:"Đề 05 · Phần I · Câu 12", q:"Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách từ một bụng sóng đến nút sóng gần nó nhất bằng",
+    img: SVG_SONG_DUNG,
     options:["λ/2.","λ/4.","λ.","2λ."], answer:1 },
 
   { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
-    q:"Chu kì dao động của thuyền là 2,5 s.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Chu kì dao động của thuyền là 2,5 s.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
-    q:"Tốc độ truyền sóng trên mặt hồ là 15 m/s.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE5_THUYEN, q:"Tốc độ truyền sóng trên mặt hồ là 15 m/s.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
-    q:"Bước sóng của sóng là 3,75 m.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Bước sóng của sóng là 3,75 m.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 1 · Một chiếc thuyền nhỏ trên mặt hồ thực hiện 16 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng. Ngọn sóng đến bờ cách thuyền 15 m sau 10 s kể từ khi được tạo ra.",
-    q:"Nếu thuyền dao động nhanh hơn (tần số tăng) còn tốc độ truyền sóng không đổi thì khoảng cách giữa hai ngọn sóng liên tiếp giảm.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_THUYEN, q:"Nếu thuyền dao động nhanh hơn (tần số tăng) còn tốc độ truyền sóng không đổi thì khoảng cách giữa hai ngọn sóng liên tiếp giảm.", options:["Đúng","Sai"], answer:0 },
 
   { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
-    q:"Sóng vô tuyến và tia hồng ngoại có bước sóng lớn hơn bước sóng của ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_EM, q:"Sóng vô tuyến và tia hồng ngoại có bước sóng lớn hơn bước sóng của ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
-    q:"Tia tử ngoại có tần số nhỏ hơn tần số của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE5_EM, q:"Tia tử ngoại có tần số nhỏ hơn tần số của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
-    q:"Bức xạ có bước sóng 0,2 μm là ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_DE5_EM, q:"Bức xạ có bước sóng 0,2 μm là ánh sáng nhìn thấy.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 05 · Phần II · Câu 2 · Hình bên mô tả thang sóng điện từ theo bước sóng.",
-    q:"Bức xạ có bước sóng 0,6 μm có tần số 5.10¹⁴ Hz (lấy c = 3.10⁸ m/s).", options:["Đúng","Sai"], answer:0 },
+    img: SVG_DE5_EM, q:"Bức xạ có bước sóng 0,6 μm có tần số 5.10¹⁴ Hz (lấy c = 3.10⁸ m/s).", options:["Đúng","Sai"], answer:0 },
 
   /* ================= ĐỀ 06 ================= */
   { type:"mc", context:"Đề 06 · Phần I · Câu 1", q:"Trong phương trình dao động điều hoà x = Acos(ωt + φ) với x tính bằng mét, mét (m) là đơn vị của đại lượng",
@@ -957,35 +1197,40 @@ const questions = [
   { type:"mc", context:"Đề 06 · Phần I · Câu 6", q:"Trong dao động điều hoà, cặp đại lượng nào sau đây biến thiên ngược pha với nhau?",
     options:["Li độ và vận tốc.","Vận tốc và gia tốc.","Biên độ và li độ.","Li độ và gia tốc."], answer:3 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 7", q:"Sóng cơ lan truyền trong môi trường đàn hồi với tốc độ v không đổi. Khi tần số sóng tăng lên 2 lần thì bước sóng",
+    img: SVG_SONG_NGANG,
     options:["giảm đi 2 lần.","tăng lên 2 lần.","không đổi.","tăng lên 1,5 lần."], answer:0 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 8", q:"Sóng dọc là sóng có phương dao động của các phần tử môi trường",
+    img: SVG_SONG_DOC,
     options:["vuông góc với phương truyền sóng.","trùng với phương truyền sóng.","nằm ngang.","thẳng đứng."], answer:1 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 9", q:"Khi sóng biển đến gần bờ, sóng nâng thuyền lên rồi hạ xuống. Hiện tượng này chứng tỏ",
     options:["sóng mang các phần tử nước đi ra xa nguồn.","sóng không mang năng lượng.","sóng truyền năng lượng cho vật nổi trên mặt nước.","sóng chỉ dao động tại nguồn."], answer:2 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 10", q:"Trong sóng dọc, khoảng cách giữa hai vùng nén liên tiếp bằng",
+    img: SVG_SONG_DOC,
     options:["λ/2.","λ/4.","λ.","2λ."], answer:2 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 11", q:"Trong thí nghiệm Y-âng về giao thoa ánh sáng với ánh sáng đơn sắc có bước sóng λ, khoảng cách giữa hai khe là a, khoảng cách từ hai khe đến màn là D. Khoảng vân i được tính bằng công thức",
+    img: SVG_YANG,
     options:["i = λD/a.","i = λa/D.","i = aD/λ.","i = λ/(aD)."], answer:0 },
   { type:"mc", context:"Đề 06 · Phần I · Câu 12", q:"Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách giữa hai bụng sóng liên tiếp bằng",
+    img: SVG_SONG_DUNG,
     options:["λ.","2λ.","λ/4.","λ/2."], answer:3 },
 
   { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
-    q:"Chu kì của sóng là 0,4 s.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_SONG_NGANG, q:"Chu kì của sóng là 0,4 s.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
-    q:"Bước sóng của sóng là 0,4 m.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_SONG_NGANG, q:"Bước sóng của sóng là 0,4 m.", options:["Đúng","Sai"], answer:0 },
   { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
-    q:"Hai điểm gần nhau nhất trên phương truyền sóng dao động cùng pha cách nhau 0,2 m.", options:["Đúng","Sai"], answer:1 },
+    img: SVG_SONG_NGANG, q:"Hai điểm gần nhau nhất trên phương truyền sóng dao động cùng pha cách nhau 0,2 m.", options:["Đúng","Sai"], answer:1 },
   { type:"tf", context:"Đề 06 · Phần II · Câu 1 · Một sóng cơ có tần số 25 Hz truyền trên một sợi dây đàn hồi với tốc độ 10 m/s.",
-    q:"Hai điểm trên phương truyền sóng cách nhau 0,6 m dao động ngược pha nhau.", options:["Đúng","Sai"], answer:0 },
+    img: SVG_SONG_NGANG, q:"Hai điểm trên phương truyền sóng cách nhau 0,6 m dao động ngược pha nhau.", options:["Đúng","Sai"], answer:0 },
 
-  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
-    q:"Trong các bức xạ ở bảng, sóng phát thanh FM có bước sóng dài nhất.", options:["Đúng","Sai"], answer:0 },
-  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
-    q:"Sóng Wi-Fi trong bảng có bước sóng xấp xỉ 12,5 cm.", options:["Đúng","Sai"], answer:0 },
-  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
-    q:"Tia X trong bảng có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
-  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s): Sóng phát thanh FM (~100 MHz), Sóng Wi-Fi (2,4 GHz), Tia hồng ngoại (~3.10¹⁴ Hz), Tia X (~3.10¹⁸ Hz).",
-    q:"Tia hồng ngoại trong bảng có bước sóng 1 μm.", options:["Đúng","Sai"], answer:0 }
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s).",
+    img: SVG_DE6_BANG_EM, q:"Trong các bức xạ ở bảng, sóng phát thanh FM có bước sóng dài nhất.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s).",
+    img: SVG_DE6_BANG_EM, q:"Sóng Wi-Fi trong bảng có bước sóng xấp xỉ 12,5 cm.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s).",
+    img: SVG_DE6_BANG_EM, q:"Tia X trong bảng có bước sóng lớn hơn bước sóng của tia hồng ngoại.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Đề 06 · Phần II · Câu 2 · Bảng bên cho biết tần số của một số loại sóng điện từ (lấy c = 3.10⁸ m/s).",
+    img: SVG_DE6_BANG_EM, q:"Tia hồng ngoại trong bảng có bước sóng 1 μm.", options:["Đúng","Sai"], answer:0 }
 ];
 
 /* ==================== TIỆN ÍCH ==================== */
